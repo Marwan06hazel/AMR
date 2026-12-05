@@ -1,0 +1,11 @@
+model,mode,features,test_auroc,test_pr_auc,test_f1,test_precision,test_recall,test_accuracy
+lgbm,empirical,extended,0.726,0.39,0.421,0.387,0.507,0.765
+lgbm,organism,extended,0.819,0.538,0.518,0.504,0.559,0.833
+logreg,empirical,extended,0.715,0.378,0.423,0.383,0.508,0.765
+logreg,organism,extended,0.812,0.526,0.517,0.508,0.551,0.834
+rf,empirical,extended,0.734,0.395,0.426,0.392,0.522,0.76
+rf,organism,extended,0.811,0.514,0.502,0.506,0.545,0.831
+tree,empirical,extended,0.711,0.353,0.417,0.38,0.532,0.752
+tree,organism,extended,0.798,0.489,0.512,0.496,0.569,0.822
+xgb,empirical,extended,0.725,0.39,0.42,0.382,0.506,0.766
+xgb,organism,extended,0.819,0.538,0.516,0.511,0.559,0.832

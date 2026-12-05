@@ -1,0 +1,281 @@
+model,mode,antibiotic,rank,feature,coefficient,effect
+logreg,empirical,Amikacin,1,culture_description_RESPIRATORY,1.845,raises resistance
+logreg,empirical,Amikacin,2,past_R_Amikacin,1.659,raises resistance
+logreg,empirical,Amikacin,3,culture_description_URINE,-1.411,lowers resistance
+logreg,empirical,Amikacin,4,proc_urethral_catheter,0.739,raises resistance
+logreg,empirical,Amikacin,5,hosp_ward_ICU,-0.68,lowers resistance
+logreg,empirical,Amoxicillin/Clavulanic Acid,1,culture_description_RESPIRATORY,0.523,raises resistance
+logreg,empirical,Amoxicillin/Clavulanic Acid,2,past_R_Ertapenem,0.459,raises resistance
+logreg,empirical,Amoxicillin/Clavulanic Acid,3,culture_description_BLOOD,-0.457,lowers resistance
+logreg,empirical,Amoxicillin/Clavulanic Acid,4,culture_description_URINE,-0.443,lowers resistance
+logreg,empirical,Amoxicillin/Clavulanic Acid,5,prior_org_Klebsiella,-0.422,lowers resistance
+logreg,empirical,Ampicillin,1,culture_description_RESPIRATORY,1.217,raises resistance
+logreg,empirical,Ampicillin,2,past_R_Ampicillin,0.972,raises resistance
+logreg,empirical,Ampicillin,3,culture_description_URINE,-0.711,lowers resistance
+logreg,empirical,Ampicillin,4,past_R_Meropenem,-0.367,lowers resistance
+logreg,empirical,Ampicillin,5,prior_org_Proteus,-0.364,lowers resistance
+logreg,empirical,Ampicillin/Sulbactam,1,hosp_ward_ER,-1.041,lowers resistance
+logreg,empirical,Ampicillin/Sulbactam,2,culture_description_BLOOD,-0.956,lowers resistance
+logreg,empirical,Ampicillin/Sulbactam,3,past_R_Ampicillin,0.731,raises resistance
+logreg,empirical,Ampicillin/Sulbactam,4,culture_description_RESPIRATORY,0.725,raises resistance
+logreg,empirical,Ampicillin/Sulbactam,5,prior_org_Klebsiella,-0.657,lowers resistance
+logreg,empirical,Aztreonam,1,culture_description_RESPIRATORY,0.828,raises resistance
+logreg,empirical,Aztreonam,2,past_R_Aztreonam,0.787,raises resistance
+logreg,empirical,Aztreonam,3,prior_org_Pseudomonas,-0.764,lowers resistance
+logreg,empirical,Aztreonam,4,hosp_ward_ER,-0.756,lowers resistance
+logreg,empirical,Aztreonam,5,culture_description_BLOOD,-0.735,lowers resistance
+logreg,empirical,Cefazolin,1,culture_description_URINE,-0.833,lowers resistance
+logreg,empirical,Cefazolin,2,culture_description_RESPIRATORY,0.821,raises resistance
+logreg,empirical,Cefazolin,3,past_R_Cefazolin,0.75,raises resistance
+logreg,empirical,Cefazolin,4,prior_org_Escherichia,-0.6,lowers resistance
+logreg,empirical,Cefazolin,5,past_R_Ceftriaxone,0.573,raises resistance
+logreg,empirical,Cefepime,1,past_R_Cefepime,1.202,raises resistance
+logreg,empirical,Cefepime,2,culture_description_RESPIRATORY,0.821,raises resistance
+logreg,empirical,Cefepime,3,past_R_Aztreonam,0.621,raises resistance
+logreg,empirical,Cefepime,4,hosp_ward_ER,-0.599,lowers resistance
+logreg,empirical,Cefepime,5,ordering_mode_Unknown,-0.598,lowers resistance
+logreg,empirical,Cefoxitin,1,culture_description_RESPIRATORY,0.977,raises resistance
+logreg,empirical,Cefoxitin,2,past_R_Ceftriaxone,-0.712,lowers resistance
+logreg,empirical,Cefoxitin,3,past_R_Cefoxitin,0.632,raises resistance
+logreg,empirical,Cefoxitin,4,culture_description_URINE,-0.611,lowers resistance
+logreg,empirical,Cefoxitin,5,hosp_ward_ER,-0.537,lowers resistance
+logreg,empirical,Ceftazidime,1,past_R_Ceftazidime,0.954,raises resistance
+logreg,empirical,Ceftazidime,2,past_R_Aztreonam,0.676,raises resistance
+logreg,empirical,Ceftazidime,3,prior_org_Pseudomonas,-0.641,lowers resistance
+logreg,empirical,Ceftazidime,4,hosp_ward_ER,-0.6,lowers resistance
+logreg,empirical,Ceftazidime,5,past_R_Cefepime,0.554,raises resistance
+logreg,empirical,Ceftriaxone,1,past_R_Ceftriaxone,1.115,raises resistance
+logreg,empirical,Ceftriaxone,2,prior_org_Providencia,-0.526,lowers resistance
+logreg,empirical,Ceftriaxone,3,past_R_n,0.522,raises resistance
+logreg,empirical,Ceftriaxone,4,culture_description_BLOOD,-0.484,lowers resistance
+logreg,empirical,Ceftriaxone,5,past_R_Cefoxitin,-0.482,lowers resistance
+logreg,empirical,Ciprofloxacin,1,past_R_Ciprofloxacin,1.251,raises resistance
+logreg,empirical,Ciprofloxacin,2,past_R_Linezolid,-0.732,lowers resistance
+logreg,empirical,Ciprofloxacin,3,ordering_mode_Unknown,-0.627,lowers resistance
+logreg,empirical,Ciprofloxacin,4,culture_description_BLOOD,-0.592,lowers resistance
+logreg,empirical,Ciprofloxacin,5,past_R_n,0.423,raises resistance
+logreg,empirical,Clindamycin,1,past_R_Erythromycin,1.619,raises resistance
+logreg,empirical,Clindamycin,2,prior_org_Acinetobacter,-0.843,lowers resistance
+logreg,empirical,Clindamycin,3,prior_org_Staphylococcus,-0.766,lowers resistance
+logreg,empirical,Clindamycin,4,prior_org_Streptococcus,-0.751,lowers resistance
+logreg,empirical,Clindamycin,5,past_R_Cefepime,-0.639,lowers resistance
+logreg,empirical,Ertapenem,1,past_R_Ertapenem,0.65,raises resistance
+logreg,empirical,Ertapenem,2,gender,0.595,raises resistance
+logreg,empirical,Ertapenem,3,past_R_Cefoxitin,0.502,raises resistance
+logreg,empirical,Ertapenem,4,prior_org_Enterobacter,0.485,raises resistance
+logreg,empirical,Ertapenem,5,prior_abx_Ansamycin,0.443,raises resistance
+logreg,empirical,Erythromycin,1,past_R_Erythromycin,1.956,raises resistance
+logreg,empirical,Erythromycin,2,prior_org_CONS,-0.95,lowers resistance
+logreg,empirical,Erythromycin,3,prior_org_Streptococcus,-0.885,lowers resistance
+logreg,empirical,Erythromycin,4,prior_org_Staphylococcus,-0.882,lowers resistance
+logreg,empirical,Erythromycin,5,past_R_Ceftriaxone,-0.583,lowers resistance
+logreg,empirical,Gentamicin,1,past_R_Gentamicin,2.067,raises resistance
+logreg,empirical,Gentamicin,2,prior_org_Acinetobacter,-0.552,lowers resistance
+logreg,empirical,Gentamicin,3,ordering_mode_Unknown,-0.546,lowers resistance
+logreg,empirical,Gentamicin,4,past_R_Linezolid,-0.499,lowers resistance
+logreg,empirical,Gentamicin,5,culture_description_URINE,-0.469,lowers resistance
+logreg,empirical,Imipenem,1,prior_org_Providencia,2.64,raises resistance
+logreg,empirical,Imipenem,2,prior_org_Morganella,1.412,raises resistance
+logreg,empirical,Imipenem,3,past_R_Meropenem,1.272,raises resistance
+logreg,empirical,Imipenem,4,ordering_mode_Unknown,-1.208,lowers resistance
+logreg,empirical,Imipenem,5,culture_description_RESPIRATORY,1.135,raises resistance
+logreg,empirical,Levofloxacin,1,past_R_Levofloxacin,1.127,raises resistance
+logreg,empirical,Levofloxacin,2,past_R_Linezolid,-0.69,lowers resistance
+logreg,empirical,Levofloxacin,3,culture_description_URINE,-0.654,lowers resistance
+logreg,empirical,Levofloxacin,4,past_R_Ciprofloxacin,0.636,raises resistance
+logreg,empirical,Levofloxacin,5,ordering_mode_Unknown,-0.628,lowers resistance
+logreg,empirical,Linezolid,1,past_R_Linezolid,1.648,raises resistance
+logreg,empirical,Linezolid,2,past_R_Erythromycin,-0.828,lowers resistance
+logreg,empirical,Linezolid,3,culture_description_RESPIRATORY,0.802,raises resistance
+logreg,empirical,Linezolid,4,ordering_mode_Unknown,-0.725,lowers resistance
+logreg,empirical,Linezolid,5,prior_org_Staphylococcus,-0.665,lowers resistance
+logreg,empirical,Meropenem,1,culture_description_RESPIRATORY,1.758,raises resistance
+logreg,empirical,Meropenem,2,past_R_Meropenem,1.739,raises resistance
+logreg,empirical,Meropenem,3,culture_description_URINE,-1.228,lowers resistance
+logreg,empirical,Meropenem,4,culture_description_BLOOD,-0.575,lowers resistance
+logreg,empirical,Meropenem,5,hosp_ward_ICU,-0.539,lowers resistance
+logreg,empirical,Moxifloxacin,1,past_R_Moxifloxacin,1.967,raises resistance
+logreg,empirical,Moxifloxacin,2,prior_org_Staphylococcus,-0.997,lowers resistance
+logreg,empirical,Moxifloxacin,3,prior_org_CONS,-0.949,lowers resistance
+logreg,empirical,Moxifloxacin,4,hosp_ward_ICU,-0.887,lowers resistance
+logreg,empirical,Moxifloxacin,5,past_R_Levofloxacin,0.682,raises resistance
+logreg,empirical,Nitrofurantoin,1,past_R_Nitrofurantoin,0.802,raises resistance
+logreg,empirical,Nitrofurantoin,2,culture_description_URINE,-0.61,lowers resistance
+logreg,empirical,Nitrofurantoin,3,prior_org_Escherichia,-0.536,lowers resistance
+logreg,empirical,Nitrofurantoin,4,prior_org_Stenotrophomonas,-0.416,lowers resistance
+logreg,empirical,Nitrofurantoin,5,past_R_Amikacin,-0.399,lowers resistance
+logreg,empirical,Oxacillin,1,prior_abx_Oxazolidinone,1.58,raises resistance
+logreg,empirical,Oxacillin,2,prior_org_Staphylococcus,-1.165,lowers resistance
+logreg,empirical,Oxacillin,3,past_R_Moxifloxacin,0.852,raises resistance
+logreg,empirical,Oxacillin,4,culture_description_RESPIRATORY,-0.736,lowers resistance
+logreg,empirical,Oxacillin,5,prior_org_CONS,-0.663,lowers resistance
+logreg,empirical,Penicillin,1,past_R_Penicillin,1.62,raises resistance
+logreg,empirical,Penicillin,2,culture_description_URINE,-1.56,lowers resistance
+logreg,empirical,Penicillin,3,culture_description_RESPIRATORY,1.261,raises resistance
+logreg,empirical,Penicillin,4,prior_org_Streptococcus,-0.621,lowers resistance
+logreg,empirical,Penicillin,5,prior_org_Staphylococcus,-0.594,lowers resistance
+logreg,empirical,Piperacillin/Tazobactam,1,past_R_Ceftazidime,0.803,raises resistance
+logreg,empirical,Piperacillin/Tazobactam,2,past_R_Linezolid,-0.591,lowers resistance
+logreg,empirical,Piperacillin/Tazobactam,3,past_R_Ceftriaxone,-0.538,lowers resistance
+logreg,empirical,Piperacillin/Tazobactam,4,past_R_Ertapenem,0.511,raises resistance
+logreg,empirical,Piperacillin/Tazobactam,5,prior_org_Proteus,-0.458,lowers resistance
+logreg,empirical,Tetracycline,1,culture_description_URINE,0.826,raises resistance
+logreg,empirical,Tetracycline,2,past_R_Linezolid,-0.814,lowers resistance
+logreg,empirical,Tetracycline,3,culture_description_RESPIRATORY,-0.658,lowers resistance
+logreg,empirical,Tetracycline,4,past_R_Aztreonam,0.528,raises resistance
+logreg,empirical,Tetracycline,5,culture_description_BLOOD,-0.503,lowers resistance
+logreg,empirical,Tobramycin,1,past_R_Gentamicin,0.961,raises resistance
+logreg,empirical,Tobramycin,2,prior_org_Pseudomonas,-0.7,lowers resistance
+logreg,empirical,Tobramycin,3,past_R_n,0.671,raises resistance
+logreg,empirical,Tobramycin,4,ordering_mode_Unknown,-0.661,lowers resistance
+logreg,empirical,Tobramycin,5,prior_org_Acinetobacter,-0.598,lowers resistance
+logreg,empirical,Trimethoprim/Sulfamethoxazole,1,culture_description_RESPIRATORY,-0.891,lowers resistance
+logreg,empirical,Trimethoprim/Sulfamethoxazole,2,past_R_Amikacin,-0.678,lowers resistance
+logreg,empirical,Trimethoprim/Sulfamethoxazole,3,past_R_Meropenem,0.502,raises resistance
+logreg,empirical,Trimethoprim/Sulfamethoxazole,4,prior_abx_Combination_Antibiotic,0.457,raises resistance
+logreg,empirical,Trimethoprim/Sulfamethoxazole,5,ordering_mode_Unknown,-0.404,lowers resistance
+logreg,empirical,Vancomycin,1,culture_description_URINE,1.631,raises resistance
+logreg,empirical,Vancomycin,2,culture_description_RESPIRATORY,-1.505,lowers resistance
+logreg,empirical,Vancomycin,3,past_R_Vancomycin,0.913,raises resistance
+logreg,empirical,Vancomycin,4,prior_abx_Ansamycin,0.553,raises resistance
+logreg,empirical,Vancomycin,5,sub_Beta_Lactam_Combo,0.498,raises resistance
+logreg,organism,Amikacin,1,organism_ACHROMOBACTER XYLOSOXIDANS,3.514,raises resistance
+logreg,organism,Amikacin,2,past_R_Amikacin,1.6,raises resistance
+logreg,organism,Amikacin,3,culture_description_RESPIRATORY,1.07,raises resistance
+logreg,organism,Amikacin,4,organism_ESCHERICHIA COLI,-1.05,lowers resistance
+logreg,organism,Amikacin,5,organism_PSEUDOMONAS AERUGINOSA,0.961,raises resistance
+logreg,organism,Amoxicillin/Clavulanic Acid,1,organism_PROTEUS MIRABILIS,-3.508,lowers resistance
+logreg,organism,Amoxicillin/Clavulanic Acid,2,organism_ENTEROBACTER CLOACAE COMPLEX,3.066,raises resistance
+logreg,organism,Amoxicillin/Clavulanic Acid,3,organism_KLEBSIELLA AEROGENES,2.807,raises resistance
+logreg,organism,Amoxicillin/Clavulanic Acid,4,organism_KLEBSIELLA PNEUMONIAE,-2.589,lowers resistance
+logreg,organism,Amoxicillin/Clavulanic Acid,5,organism_CITROBACTER KOSERI,-2.52,lowers resistance
+logreg,organism,Ampicillin,1,organism_ENTEROCOCCUS FAECALIS,-4.35,lowers resistance
+logreg,organism,Ampicillin,2,organism_ENTEROCOCCUS SPECIES,-4.071,lowers resistance
+logreg,organism,Ampicillin,3,organism_KLEBSIELLA PNEUMONIAE,3.882,raises resistance
+logreg,organism,Ampicillin,4,organism_PROTEUS MIRABILIS,-2.603,lowers resistance
+logreg,organism,Ampicillin,5,organism_KLEBSIELLA OXYTOCA,2.522,raises resistance
+logreg,organism,Ampicillin/Sulbactam,1,organism_CITROBACTER KOSERI,-3.62,lowers resistance
+logreg,organism,Ampicillin/Sulbactam,2,organism_ENTEROBACTER CLOACAE COMPLEX,3.384,raises resistance
+logreg,organism,Ampicillin/Sulbactam,3,organism_SERRATIA MARCESCENS,2.885,raises resistance
+logreg,organism,Ampicillin/Sulbactam,4,organism_KLEBSIELLA PNEUMONIAE,-2.39,lowers resistance
+logreg,organism,Ampicillin/Sulbactam,5,organism_PROTEUS MIRABILIS,-2.329,lowers resistance
+logreg,organism,Aztreonam,1,organism_ACHROMOBACTER XYLOSOXIDANS,5.054,raises resistance
+logreg,organism,Aztreonam,2,organism_PROTEUS MIRABILIS,-2.538,lowers resistance
+logreg,organism,Aztreonam,3,past_R_Aztreonam,1.722,raises resistance
+logreg,organism,Aztreonam,4,organism_CITROBACTER KOSERI,-1.642,lowers resistance
+logreg,organism,Aztreonam,5,organism_OTHER,1.64,raises resistance
+logreg,organism,Cefazolin,1,organism_ENTEROBACTER CLOACAE COMPLEX,4.441,raises resistance
+logreg,organism,Cefazolin,2,organism_KLEBSIELLA AEROGENES,4.4,raises resistance
+logreg,organism,Cefazolin,3,organism_STAPHYLOCOCCUS AUREUS,-4.383,lowers resistance
+logreg,organism,Cefazolin,4,organism_CITROBACTER KOSERI,-4.294,lowers resistance
+logreg,organism,Cefazolin,5,organism_CITROBACTER FREUNDII COMPLEX,3.705,raises resistance
+logreg,organism,Cefepime,1,organism_ACHROMOBACTER XYLOSOXIDANS,3.128,raises resistance
+logreg,organism,Cefepime,2,past_R_Cefepime,1.139,raises resistance
+logreg,organism,Cefepime,3,organism_SERRATIA MARCESCENS,-1.087,lowers resistance
+logreg,organism,Cefepime,4,organism_KLEBSIELLA AEROGENES,-0.91,lowers resistance
+logreg,organism,Cefepime,5,culture_description_RESPIRATORY,0.81,raises resistance
+logreg,organism,Cefoxitin,1,organism_ENTEROBACTER CLOACAE COMPLEX,2.954,raises resistance
+logreg,organism,Cefoxitin,2,organism_KLEBSIELLA AEROGENES,2.921,raises resistance
+logreg,organism,Cefoxitin,3,organism_KLEBSIELLA OXYTOCA,-2.613,lowers resistance
+logreg,organism,Cefoxitin,4,organism_KLEBSIELLA PNEUMONIAE,-2.559,lowers resistance
+logreg,organism,Cefoxitin,5,organism_PROTEUS MIRABILIS,-2.462,lowers resistance
+logreg,organism,Ceftazidime,1,organism_STENOTROPHOMONAS MALTOPHILIA,2.042,raises resistance
+logreg,organism,Ceftazidime,2,organism_CITROBACTER KOSERI,-1.832,lowers resistance
+logreg,organism,Ceftazidime,3,organism_ACHROMOBACTER XYLOSOXIDANS,1.802,raises resistance
+logreg,organism,Ceftazidime,4,organism_PROTEUS MIRABILIS,-1.727,lowers resistance
+logreg,organism,Ceftazidime,5,organism_SERRATIA MARCESCENS,-1.653,lowers resistance
+logreg,organism,Ceftriaxone,1,organism_CITROBACTER KOSERI,-1.881,lowers resistance
+logreg,organism,Ceftriaxone,2,past_R_Ceftriaxone,1.147,raises resistance
+logreg,organism,Ceftriaxone,3,ordering_mode_Unknown,-1.079,lowers resistance
+logreg,organism,Ceftriaxone,4,culture_description_BLOOD,-0.938,lowers resistance
+logreg,organism,Ceftriaxone,5,organism_PROTEUS MIRABILIS,-0.852,lowers resistance
+logreg,organism,Ciprofloxacin,1,organism_ACHROMOBACTER XYLOSOXIDANS,2.235,raises resistance
+logreg,organism,Ciprofloxacin,2,organism_KLEBSIELLA OXYTOCA,-1.392,lowers resistance
+logreg,organism,Ciprofloxacin,3,organism_KLEBSIELLA AEROGENES,-1.368,lowers resistance
+logreg,organism,Ciprofloxacin,4,past_R_Ciprofloxacin,1.278,raises resistance
+logreg,organism,Ciprofloxacin,5,organism_CITROBACTER KOSERI,-1.26,lowers resistance
+logreg,organism,Clindamycin,1,past_R_Erythromycin,1.621,raises resistance
+logreg,organism,Clindamycin,2,prior_org_Acinetobacter,-0.844,lowers resistance
+logreg,organism,Clindamycin,3,prior_org_Streptococcus,-0.774,lowers resistance
+logreg,organism,Clindamycin,4,past_R_Cefepime,-0.667,lowers resistance
+logreg,organism,Clindamycin,5,prior_org_Staphylococcus,-0.638,lowers resistance
+logreg,organism,Ertapenem,1,organism_ENTEROBACTER CLOACAE COMPLEX,1.826,raises resistance
+logreg,organism,Ertapenem,2,ordering_mode_Unknown,-1.73,lowers resistance
+logreg,organism,Ertapenem,3,organism_ESCHERICHIA COLI,-1.657,lowers resistance
+logreg,organism,Ertapenem,4,culture_description_BLOOD,-1.395,lowers resistance
+logreg,organism,Ertapenem,5,organism_PROTEUS MIRABILIS,-1.186,lowers resistance
+logreg,organism,Erythromycin,1,past_R_Erythromycin,1.98,raises resistance
+logreg,organism,Erythromycin,2,organism_STAPH AUREUS (MRSA),1.424,raises resistance
+logreg,organism,Erythromycin,3,organism_STREPTOCOCCUS PNEUMONIAE,-1.046,lowers resistance
+logreg,organism,Erythromycin,4,prior_org_CONS,-0.943,lowers resistance
+logreg,organism,Erythromycin,5,prior_org_Streptococcus,-0.856,lowers resistance
+logreg,organism,Gentamicin,1,organism_ACHROMOBACTER XYLOSOXIDANS,4.442,raises resistance
+logreg,organism,Gentamicin,2,organism_KLEBSIELLA AEROGENES,-2.365,lowers resistance
+logreg,organism,Gentamicin,3,past_R_Gentamicin,2.113,raises resistance
+logreg,organism,Gentamicin,4,organism_SERRATIA MARCESCENS,-2.054,lowers resistance
+logreg,organism,Gentamicin,5,organism_STAPH AUREUS (MRSA),-1.693,lowers resistance
+logreg,organism,Imipenem,1,organism_MORGANELLA MORGANII,3.753,raises resistance
+logreg,organism,Imipenem,2,organism_ESCHERICHIA COLI,-3.712,lowers resistance
+logreg,organism,Imipenem,3,organism_PROTEUS MIRABILIS,2.85,raises resistance
+logreg,organism,Imipenem,4,prior_org_Providencia,2.478,raises resistance
+logreg,organism,Imipenem,5,organism_KLEBSIELLA OXYTOCA,-1.9,lowers resistance
+logreg,organism,Levofloxacin,1,organism_COAG NEGATIVE STAPHYLOCOCCUS,2.827,raises resistance
+logreg,organism,Levofloxacin,2,organism_STAPH AUREUS (MRSA),2.798,raises resistance
+logreg,organism,Levofloxacin,3,organism_KLEBSIELLA OXYTOCA,-1.778,lowers resistance
+logreg,organism,Levofloxacin,4,organism_ACHROMOBACTER XYLOSOXIDANS,1.41,raises resistance
+logreg,organism,Levofloxacin,5,organism_KLEBSIELLA AEROGENES,-1.408,lowers resistance
+logreg,organism,Linezolid,1,organism_STAPHYLOCOCCUS AUREUS,-2.744,lowers resistance
+logreg,organism,Linezolid,2,organism_OTHER,2.21,raises resistance
+logreg,organism,Linezolid,3,organism_STAPH AUREUS (MRSA),-1.92,lowers resistance
+logreg,organism,Linezolid,4,past_R_Linezolid,1.873,raises resistance
+logreg,organism,Linezolid,5,culture_description_URINE,-1.395,lowers resistance
+logreg,organism,Meropenem,1,organism_ESCHERICHIA COLI,-2.245,lowers resistance
+logreg,organism,Meropenem,2,organism_STREPTOCOCCUS PNEUMONIAE,1.872,raises resistance
+logreg,organism,Meropenem,3,past_R_Meropenem,1.681,raises resistance
+logreg,organism,Meropenem,4,organism_ACHROMOBACTER XYLOSOXIDANS,1.663,raises resistance
+logreg,organism,Meropenem,5,organism_OTHER,1.541,raises resistance
+logreg,organism,Moxifloxacin,1,organism_STAPH AUREUS (MRSA),2.274,raises resistance
+logreg,organism,Moxifloxacin,2,organism_STREPTOCOCCUS PNEUMONIAE,-2.154,lowers resistance
+logreg,organism,Moxifloxacin,3,past_R_Moxifloxacin,1.963,raises resistance
+logreg,organism,Moxifloxacin,4,organism_COAG NEGATIVE STAPHYLOCOCCUS,1.774,raises resistance
+logreg,organism,Moxifloxacin,5,prior_org_CONS,-1.076,lowers resistance
+logreg,organism,Nitrofurantoin,1,organism_PROTEUS MIRABILIS,6.101,raises resistance
+logreg,organism,Nitrofurantoin,2,organism_MORGANELLA MORGANII,4.762,raises resistance
+logreg,organism,Nitrofurantoin,3,organism_SERRATIA MARCESCENS,4.187,raises resistance
+logreg,organism,Nitrofurantoin,4,organism_ENTEROCOCCUS FAECALIS,-4.111,lowers resistance
+logreg,organism,Nitrofurantoin,5,organism_COAG NEGATIVE STAPHYLOCOCCUS,-3.061,lowers resistance
+logreg,organism,Oxacillin,1,organism_STAPH AUREUS (MRSA),3.152,raises resistance
+logreg,organism,Oxacillin,2,organism_STAPHYLOCOCCUS AUREUS,-2.185,lowers resistance
+logreg,organism,Oxacillin,3,prior_abx_Oxazolidinone,1.445,raises resistance
+logreg,organism,Oxacillin,4,organism_OTHER,-0.97,lowers resistance
+logreg,organism,Oxacillin,5,prior_org_Staphylococcus,-0.855,lowers resistance
+logreg,organism,Penicillin,1,organism_STREPTOCOCCUS AGALACTIAE (GROUP B),-6.108,lowers resistance
+logreg,organism,Penicillin,2,organism_STAPH AUREUS (MRSA),5.433,raises resistance
+logreg,organism,Penicillin,3,organism_ENTEROCOCCUS FAECALIS,-4.045,lowers resistance
+logreg,organism,Penicillin,4,organism_COAG NEGATIVE STAPHYLOCOCCUS,3.493,raises resistance
+logreg,organism,Penicillin,5,organism_STAPHYLOCOCCUS AUREUS,2.429,raises resistance
+logreg,organism,Piperacillin/Tazobactam,1,organism_PROTEUS MIRABILIS,-2.663,lowers resistance
+logreg,organism,Piperacillin/Tazobactam,2,organism_ENTEROBACTER CLOACAE COMPLEX,1.012,raises resistance
+logreg,organism,Piperacillin/Tazobactam,3,past_R_Ceftazidime,0.969,raises resistance
+logreg,organism,Piperacillin/Tazobactam,4,culture_description_BLOOD,-0.902,lowers resistance
+logreg,organism,Piperacillin/Tazobactam,5,organism_KLEBSIELLA AEROGENES,0.901,raises resistance
+logreg,organism,Tetracycline,1,organism_PROTEUS MIRABILIS,6.257,raises resistance
+logreg,organism,Tetracycline,2,organism_STAPH AUREUS (MRSA),-2.789,lowers resistance
+logreg,organism,Tetracycline,3,organism_CITROBACTER KOSERI,-2.616,lowers resistance
+logreg,organism,Tetracycline,4,organism_SERRATIA MARCESCENS,2.095,raises resistance
+logreg,organism,Tetracycline,5,organism_KLEBSIELLA AEROGENES,-2.025,lowers resistance
+logreg,organism,Tobramycin,1,organism_ACHROMOBACTER XYLOSOXIDANS,2.312,raises resistance
+logreg,organism,Tobramycin,2,organism_PSEUDOMONAS AERUGINOSA,-1.719,lowers resistance
+logreg,organism,Tobramycin,3,organism_KLEBSIELLA AEROGENES,-1.217,lowers resistance
+logreg,organism,Tobramycin,4,organism_ESCHERICHIA COLI,1.134,raises resistance
+logreg,organism,Tobramycin,5,organism_CITROBACTER KOSERI,-0.995,lowers resistance
+logreg,organism,Trimethoprim/Sulfamethoxazole,1,organism_STAPHYLOCOCCUS AUREUS,-2.452,lowers resistance
+logreg,organism,Trimethoprim/Sulfamethoxazole,2,organism_STENOTROPHOMONAS MALTOPHILIA,-1.686,lowers resistance
+logreg,organism,Trimethoprim/Sulfamethoxazole,3,organism_COAG NEGATIVE STAPHYLOCOCCUS,1.65,raises resistance
+logreg,organism,Trimethoprim/Sulfamethoxazole,4,organism_STAPH AUREUS (MRSA),-1.607,lowers resistance
+logreg,organism,Trimethoprim/Sulfamethoxazole,5,organism_ESCHERICHIA COLI,1.553,raises resistance
+logreg,organism,Vancomycin,1,organism_OTHER,3.273,raises resistance
+logreg,organism,Vancomycin,2,organism_ENTEROCOCCUS SPECIES,2.949,raises resistance
+logreg,organism,Vancomycin,3,culture_description_RESPIRATORY,-2.289,lowers resistance
+logreg,organism,Vancomycin,4,organism_COAG NEGATIVE STAPHYLOCOCCUS,-1.924,lowers resistance
+logreg,organism,Vancomycin,5,organism_STAPHYLOCOCCUS AUREUS,-1.788,lowers resistance

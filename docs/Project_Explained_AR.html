@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح المشروع كامل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a calm study guide for one student the night before a defence
+   IDEA a clinical pocket guide: the narrow-to-broad antibiotic ladder a ward keeps on the wall
+   PICTURE the real ladder for one real patient, with a threshold slider that moves the choice
+   COLOUR white ground, the project green leading, WHO AWaRe green, orange and red as working colours
+   TYPE IBM Plex Sans Arabic for everything, weights for contrast
+   LAYOUT title and four figures across the top, the ladder full width under them; on a phone everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1b17);--ink:light-dark(#16211e,#e4eeea);--muted:light-dark(#56645f,#9fb3ac);--green:light-dark(#126b57,#5cc4a3);--tint:light-dark(#ecf5f1,#132b25);--line:light-dark(#d6e3de,#24433a);--warn:light-dark(#fdf1e4,#2e2316);--acc:light-dark(#1a9e77,#3fc493);--wat:light-dark(#d9732b,#f0975a);--res:light-dark(#c93c3c,#f07070);--codebg:light-dark(#f4f7f6,#10241f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.tint{background:var(--tint)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.3;margin:0 0 14px;font-weight:700;color:var(--green);text-wrap:balance}
+h3{font-size:19px;margin:22px 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:22px 0 26px}
+.fg{border-inline-start:4px solid var(--green);padding:4px 14px}
+.fg b{display:block;font-size:clamp(28px,3.6vw,40px);line-height:1.2;color:var(--green);white-space:nowrap}
+.fg span{color:var(--muted);font-size:15px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);background:var(--bg);border-block:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:6px 12px;border-radius:999px;background:var(--tint)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--green);color:var(--bg);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.ctrl label{font-weight:700}
+input[type=range]{width:min(360px,100%);accent-color:var(--green);height:44px}
+.verdict{font-size:clamp(19px,2.2vw,24px);font-weight:700;margin:4px 0 14px}
+.verdict em{font-style:normal;color:var(--green)}
+.lad{display:grid;gap:6px}
+.lr{display:grid;grid-template-columns:2em minmax(7em,13em) 4.6em minmax(0,1fr) 3.4em 6.5em;align-items:center;gap:10px;padding:5px 8px;border-radius:10px}
+.lr.pick{background:var(--tint);outline:2px solid var(--green)}
+.lr.after{opacity:.45}
+.n{color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:13px;font-weight:700;color:#fff;border-radius:999px;padding:1px 8px;text-align:center}
+.Access{background:var(--acc)}.Watch{background:var(--wat)}.Reserve{background:var(--res)}
+.track{position:relative;height:14px;background:var(--tint);border-radius:7px}
+.fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:7px;background:var(--muted)}
+.lr.pick .fill{background:var(--green)}
+.thr{position:absolute;inset-block:-5px;width:2px;background:var(--res)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
+.st{font-size:14px;color:var(--muted)}
+.lr.pick .st{color:var(--green);font-weight:700}
+.note{font-size:14px;color:var(--muted);margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin:14px 0}
+.card{background:var(--tint);border-radius:14px;padding:16px 18px}
+.band.tint .card{background:var(--bg)}
+.card h3{margin-top:0}
+.card.warn{background:var(--warn)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:14px 0;counter-reset:s}
+.steps>div{background:var(--tint);border-radius:14px;padding:16px 18px;position:relative}
+.band.tint .steps>div{background:var(--bg)}
+.steps>div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--bg);font-weight:700;margin-bottom:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0 16px}
+th{background:var(--green);color:var(--bg);font-weight:700;text-align:start;padding:8px 10px}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hl td{background:var(--tint);font-weight:700}
+.bars{display:grid;gap:4px;margin:10px 0}
+.br{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:15px}
+.br .track{height:16px}
+.br .fill{background:var(--green)}
+.br .fill.grey{background:color-mix(in srgb,var(--muted) 55%,transparent)}
+.br .fill.Access{background:var(--acc)}.br .fill.Watch{background:var(--wat)}.br .fill.Reserve{background:var(--res)}
+.br small{color:var(--muted)}
+.years{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;margin:12px 0 6px}
+.years div{text-align:center;font-size:12px;padding:10px 0;border-radius:6px;color:#fff;font-weight:700}
+.y-tr{background:var(--green)}.y-va{background:var(--wat)}.y-te{background:var(--res)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+pre{background:var(--codebg);border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.6 Consolas,"Courier New",monospace;direction:ltr;text-align:left;overflow-x:auto;margin:10px 0 16px}
+code{font-family:Consolas,"Courier New",monospace;font-size:.9em;background:var(--codebg);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+.qa{display:grid;gap:12px}
+.qa div{border-inline-start:4px solid var(--green);padding:6px 16px;background:var(--tint);border-radius:0 10px 10px 0}
+.band.tint .qa div{background:var(--bg)}
+.qa b{display:block;margin-bottom:4px}
+dl{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr);gap:8px 18px;margin:10px 0}
+dt{font-weight:700;direction:ltr;text-align:right}
+dd{margin:0;color:var(--ink)}
+ul{margin:4px 0 12px;padding-inline-start:22px}
+li{margin-bottom:4px}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:700px){.lr{grid-template-columns:1.6em minmax(0,1fr) 3.2em;row-gap:2px}.lr .chip{display:none}.lr .track{grid-column:2/4}.lr .st{grid-column:2/4}.br{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.4em}dl{grid-template-columns:1fr}dt{text-align:start}.years div{font-size:9px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .3s}.lr{transition:background .2s,opacity .2s}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>مشروعنا من الأول للآخر</h1>
+<p class="lead">برنامج بيتوقع، وقت ما الدكتور يطلب المزرعة، إن البكتيريا هتقاوم أنهي مضاد حيوي، وبعدين يقترح أخف دوا غالبًا هينفع. الصفحة دي بتشرح كل خطوة: عملناها ليه، وإزاي، وطلعت بإيه.</p>
+<div class="figs">
+<div class="fg"><b>132,654</b><span>مزرعة حقيقية اتعلم منها البرنامج</span></div>
+<div class="fg"><b>28</b><span>مضاد حيوي بنتوقع لكل واحد فيهم</span></div>
+<div class="fg"><b>0.732</b><span>متوسط AUROC على سنين 2022 لـ 2024</span></div>
+<div class="fg"><b>90.1%</b><span>من اقتراحات البول نفعت في المعمل</span></div>
+</div>
+
+<div class="panel" id="demo">
+<h3 style="margin-top:0">جرّب بنفسك: نفس المريضة اللي في الـ dashboard</h3>
+<p>ست عندها من 75 لـ 84 سنة، عينة بول. أخدت مضاد حيوي (Fluoroquinolone و Beta-lactam) من 30 يوم، ومزرعة قديمة ليها كانت مقاومة لـ Nitrofurantoin و Ciprofloxacin، وطلع عندها E. coli قبل كده. الأرقام تحت دي هي اللي البرنامج طلّعها فعلًا: فرصة إن كل دوا ينفع معاها.</p>
+<div class="ctrl">
+<label for="thr">الـ threshold (أقل فرصة نقبلها):</label>
+<input type="range" id="thr" min="50" max="99" step="1" value="85" aria-describedby="verdict">
+<b id="thrv" class="val">85%</b>
+</div>
+<p class="verdict" id="verdict" aria-live="polite"></p>
+<div class="lad" id="ladder"></div>
+<p class="note">البرنامج بيمشي من فوق لتحت (من الأضيق للأوسع) ويقف عند أول دوا فرصته أكبر من أو تساوي الـ threshold. الخط الأحمر في كل شريط هو مكان الـ threshold. حرّك الـ slider وشوف الاختيار بيتغير إزاي.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="أقسام الصفحة">
+<a href="#problem">المشكلة</a><a href="#idea">الفكرة</a><a href="#data">الداتا</a><a href="#leakage">الـ leakage</a><a href="#split">التقسيم</a><a href="#models">الموديلات</a><a href="#metrics">بنقيس إزاي</a><a href="#results">نتايج الموديلات</a><a href="#recommend">الاقتراح</a><a href="#recresults">نتايج الاقتراح</a><a href="#shap">SHAP</a><a href="#fairness">Fairness</a><a href="#dashboard">Dashboard</a><a href="#files">الملفات والكود</a><a href="#notebooks">الـ notebooks</a><a href="#limits">الحدود</a><a href="#qa">أسئلة اللجنة</a><a href="#glossary">القاموس</a>
+</nav>
+
+<section class="band" id="problem"><div class="wrap">
+<h2>1. المشكلة: الدكتور لازم يختار قبل ما المعمل يرد</h2>
+<p>لما مريض يجي بالتهاب بكتيري، الدكتور بياخد عينة (بول أو دم أو بلغم) ويبعتها المعمل يعمل لها <b>مزرعة</b> (culture). المعمل بيزرع البكتيريا ويجرب عليها المضادات الحيوية، وده بياخد وقت:</p>
+<div class="steps">
+<div><h3>يوم 0: العينة اتاخدت</h3><p>الدكتور لازم يبدأ مضاد حيوي دلوقتي، من غير ما يعرف البكتيريا. ده اسمه <b>empirical therapy</b>، يعني علاج بالتخمين المبني على الخبرة.</p></div>
+<div><h3>يوم 1: نوع البكتيريا ظهر</h3><p>المعمل بيقول مثلًا إنها E. coli. لسه ميعرفش أنهي دوا هيقتلها.</p></div>
+<div><h3>يوم 2 لـ 3: النتيجة الكاملة</h3><p>المعمل بيقول لكل دوا: R (مقاومة، الدوا مش هينفع) أو S (حساسة، الدوا هينفع).</p></div>
+</div>
+<div class="cols">
+<div class="card warn"><h3>لو التخمين ضيق زيادة</h3><p>والبكتيريا طلعت مقاومة، المريض بياخد دوا مش بيعمل حاجة لمدة يومين أو تلاتة.</p></div>
+<div class="card warn"><h3>لو التخمين واسع زيادة</h3><p>الدكتور بيدي أقوى دوا "عشان يضمن". ومع الوقت البكتيريا بتتعود على الأدوية القوية، وده اسمه <b>AMR</b> (Antimicrobial Resistance). منظمة الصحة العالمية بتعتبره من أكبر التهديدات للصحة في العالم.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="idea"><div class="wrap">
+<h2>2. الفكرة: نتوقع المقاومة، وبعدين نقترح أخف دوا</h2>
+<div class="cols">
+<div class="card"><h3>الجزء الأول: التوقع</h3><p>لكل مضاد حيوي من الـ 28، البرنامج بيطلّع رقم من 0 لـ 1: احتمال إن البكتيريا تقاوم الدوا ده. بيعتمد بس على اللي معروف عن المريض <b>وقت طلب المزرعة</b>.</p></div>
+<div class="card"><h3>الجزء التاني: الاقتراح</h3><p>بنرتب الأدوية من الأضيق للأوسع، والبرنامج بيختار أول دوا فرصة إنه ينفع (1 ناقص احتمال المقاومة) توصل لحد معين، زي 85%.</p></div>
+</div>
+<p><b>ليه 28 موديل مش موديل واحد؟</b> لأن كل دوا سؤال لوحده: "البكتيريا هتقاوم الدوا ده؟ آه ولا لأ". ده اسمه <b>binary classification</b>. وكل دوا اتختبر في المعمل على مجموعة مرضى مختلفة، فكل موديل بيتعلم من الصفوف اللي دواه اتختبر فيها بس.</p>
+<p>حوالين الجزئين دول ضفنا: <b>calibration</b> عشان الأرقام تبقى صادقة، و<b>SHAP</b> عشان نشرح كل اقتراح، و<b>fairness</b> عشان نتأكد إن البرنامج مش ظالم لفئة معينة، و<b>dashboard</b> يستخدمه الدكتور.</p>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+<h2>3. الداتا: 132 ألف مزرعة من مستشفى Stanford</h2>
+<p>الداتا اسمها <b>ARMD</b> (Antibiotic Resistance Microbiology Dataset)، من Stanford Health Care في أمريكا، واتنشرت في مجلة Scientific Data سنة 2025. مرضى حقيقيين من 2007 لـ 2024، والأسماء متشالة.</p>
+<p>الفريق نضّف الداتا وطلّع ملف واحد اسمه <code>clean_full.csv</code>: <b>كل صف = مزرعة واحدة</b>. فيه 132,654 صف لـ 66,847 مريض، و132 عمود.</p>
+<div class="cols">
+<div class="card"><h3>الأعمدة نوعين</h3><ul><li><b>Targets</b> (اللي عايزين نتوقعه): 28 عمود، واحد لكل مضاد حيوي.</li><li><b>Features</b> (اللي بنتوقع بيه): 99 عمود عن المريض.</li></ul></div>
+<div class="card"><h3>قيمة كل target</h3><ul><li><b>1</b> = مقاومة (R)</li><li><b>0</b> = حساسة (S)</li><li><b>فاضي</b> = المعمل مختبرش الدوا ده. المعمل بيختار يختبر إيه حسب نوع البكتيريا، وفي المتوسط بيختبر 11.75 دوا من الـ 28.</li></ul></div>
+</div>
+<div class="scroll"><table>
+<tr><th>نوع العينة</th><th class="num">عدد المزارع</th><th class="num">النسبة</th></tr>
+<tr><td>بول (Urine)</td><td class="num">97,181</td><td class="num">73%</td></tr>
+<tr><td>صدر (Respiratory)</td><td class="num">21,844</td><td class="num">16%</td></tr>
+<tr><td>دم (Blood)</td><td class="num">13,629</td><td class="num">10%</td></tr>
+</table></div>
+<p><b>عدم توازن (imbalance):</b> نسبة المقاومة بتختلف جدًا من دوا للتاني، من 0.6% في Ertapenem لـ 51% في Erythromycin. يعني في أدوية الحالات المقاومة فيها نادرة جدًا، وده بيأثر على التدريب وعلى طريقة القياس (هنشرحها في قسم 7).</p>
+<h3>الـ 99 feature</h3>
+<div class="scroll"><table>
+<tr><th>المجموعة</th><th>أمثلة</th><th class="num">العدد</th></tr>
+<tr><td>مكان الرعاية</td><td>المريض محجوز ولا لأ، القسم (طوارئ، ICU، ...)، نوع العينة، زيارة دار مسنين</td><td class="num">7</td></tr>
+<tr><td>بيانات المريض</td><td>فئة السن، النوع (راجل = 1، ست = 0)، مؤشر فقر المنطقة (ADI)</td><td class="num">4</td></tr>
+<tr><td>مضادات حيوية قبل كده</td><td>18 نوع و9 أنواع فرعية، عددهم، عدد الأيام من آخر مرة</td><td class="num">29</td></tr>
+<tr><td>إجراءات قبل كده</td><td>قسطرة بول، central line، غسيل كلى، جهاز تنفس، عملية، تغذية بالوريد</td><td class="num">7</td></tr>
+<tr><td>بكتيريا ظهرت قبل كده</td><td>16 مجموعة بكتيريا في مزارع قديمة، والأيام من آخر مرة</td><td class="num">17</td></tr>
+<tr><td>مقاومة قبل كده</td><td>19 دوا كان فيهم نتيجة R في مزرعة قديمة، وعددهم</td><td class="num">20</td></tr>
+<tr><td>علامات حيوية وتحاليل</td><td>النبض، الحرارة، الضغط، WBC، الكرياتينين، اللاكتات وغيرها</td><td class="num">15</td></tr>
+</table></div>
+<p>الأعمدة اللي بتعدّ "أيام من آخر مرة" لو الحاجة محصلتش خالص، بتتملي بأكبر قيمة، ومعناها "محصلش". من غير العلامات الحيوية والتحاليل بيبقى عندنا 84 feature (اسمها <code>core</code>)، ومعاهم 99 (اسمها <code>extended</code>). الموديلات النهائية بتستخدم الـ 99.</p>
+</div></section>
+
+<section class="band tint" id="leakage"><div class="wrap">
+<h2>4. الـ data leakage: مفيش معلومة من المستقبل</h2>
+<p><b>Data leakage</b> معناه إن الموديل يشوف وقت التدريب معلومة مش هتبقى موجودة وقت الاستخدام الحقيقي. ساعتها بيطلع شاطر جدًا في التجربة وبيفشل في الحقيقة، زي طالب شاف الامتحان قبل اللجنة.</p>
+<div class="cols">
+<div class="card"><h3>القاعدة بتاعتنا</h3><p>أي feature لازم تكون معروفة <b>قبل وقت طلب المزرعة</b>. المضادات والمزارع والمقاومة القديمة بتتعد لحد يوم الطلب بس.</p></div>
+<div class="card warn"><h3>اللي شلناه عن قصد</h3><p>نوع البكتيريا في المزرعة الحالية. المعمل بيطلعه بعد يوم تقريبًا، فوقت القرار مبيبقاش موجود.</p></div>
+</div>
+<p>عشان نعرف المعلومة دي تفرق قد إيه، دربنا نسخة تانية من كل موديل بتشوف نوع البكتيريا. سمينا النسختين:</p>
+<ul><li><b>empirical</b> (الأساسية): من غير نوع البكتيريا. دي اللي بنستخدمها في الاقتراح.</li><li><b>organism</b> (للمقارنة بس): بنوع البكتيريا. بتوصل لـ AUROC حوالي 0.81، وده "السقف" اللي ممكن نوصله لو استنينا يوم.</li></ul>
+<p>وفي قسم SHAP هنشوف إن نوع البكتيريا الحالي مش موجود خالص في أهم الـ features، وده دليل إنه مدخلش الموديل.</p>
+</div></section>
+
+<section class="band" id="split"><div class="wrap">
+<h2>5. التقسيم: دربنا على الماضي واختبرنا على المستقبل</h2>
+<p>الداتا بتتقسم 3 أجزاء: <b>train</b> الموديل بيتعلم منه، و<b>validation</b> بنختار بيه الإعدادات وأحسن موديل، و<b>test</b> بنستخدمه مرة واحدة في الآخر عشان نطلع الأرقام النهائية.</p>
+<p>النسخة الأولى من المشروع كانت بتقسم المرضى <b>عشوائي</b>، فكل سنة كان منها حتة في الـ train وحتة في الـ test. المشكلة إن المقاومة بتتغير مع السنين، فالموديل كان بيتعلم من "المستقبل". إحنا غيرناها لتقسيم <b>بالسنين</b>:</p>
+<div class="years" id="years" dir="ltr"></div>
+<div class="key"><span><i class="y-tr"></i>train: 2007 لـ 2019 (89,874 مزرعة)</span><span><i class="y-va"></i>validation: 2020 و2021 (20,115)</span><span><i class="y-te"></i>test: 2022 لـ 2024 (22,665)</span></div>
+<div class="cols" style="margin-top:18px">
+<div class="card"><h3>الفرق طلع قد إيه؟</h3><p>نفس الموديل (Logistic Regression) ونفس الـ features: بالتقسيم العشوائي جاب <b>0.753</b>، وبالتقسيم بالسنين جاب <b>0.715</b>. يعني التقسيم العشوائي كان بيبيّن الموديل أحسن من حقيقته بحوالي 0.04.</p></div>
+<div class="card"><h3>ليه ده مهم للجنة؟</h3><p>ده بالظبط اللي هيحصل في الحقيقة: البرنامج هيتدرب على سنين فاتت ويتستخدم على مرضى جايين. فالرقم الأقل هو الرقم الصادق، وكل أرقام المشروع النهائية بالتقسيم ده.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="models"><div class="wrap">
+<h2>6. الموديلات: جربنا 5 أنواع واخترنا الأحسن لكل دوا</h2>
+<h3>قبل التدريب (preprocessing)</h3>
+<ul><li><b>One-hot encoding</b> للأعمدة النصية (زي نوع العينة): كل قيمة بتبقى عمود 0/1.</li><li><b>Scaling</b> للأرقام (زي السن): بنخليها بنفس المقياس عشان Logistic Regression.</li><li>الـ preprocessing بيتعلم من الـ train بس، عشان ميحصلش leakage.</li></ul>
+<h3>الـ 5 أنواع</h3>
+<div class="cols">
+<div class="card"><h3>Logistic Regression</h3><p>بيدي لكل feature وزن ويجمعهم ويحول المجموع لاحتمال. بسيط وسهل نفهم بيعمل إيه. ده الـ baseline.</p></div>
+<div class="card"><h3>Decision Tree</h3><p>أسئلة آه ولا لأ ورا بعض: "كان مقاوم قبل كده؟ آه. خد مضاد في آخر 30 يوم؟ ..." لحد ما يوصل لإجابة. baseline تاني.</p></div>
+<div class="card"><h3>Random Forest</h3><p>200 شجرة، كل واحدة اتعلمت من جزء مختلف من الداتا، وبناخد متوسط رأيهم. ده اللي كسب في أغلب الأدوية.</p></div>
+<div class="card"><h3>XGBoost</h3><p>أشجار بتتبني ورا بعض، وكل شجرة بتحاول تصلح غلط اللي قبلها (boosting).</p></div>
+<div class="card"><h3>LightGBM</h3><p>نفس فكرة XGBoost بس أسرع، وبيكبّر الشجرة من الحتة اللي فيها أكبر غلط.</p></div>
+<div class="card"><h3>العدد الكلي</h3><p>5 أنواع × 28 دوا × نسختين (empirical و organism) = 280 موديل، متخزنين كملفات <code>.joblib</code>.</p></div>
+</div>
+<h3>الإعدادات (hyperparameters)</h3>
+<div class="scroll"><table>
+<tr><th>الموديل</th><th>الإعدادات اللي جربناها</th><th>علاج الـ imbalance</th></tr>
+<tr><td>Logistic Regression</td><td><span dir="ltr">C ∈ {0.1, 1}</span></td><td>مفيش (الـ threshold بيتظبط بعدين)</td></tr>
+<tr><td>Decision Tree</td><td>العمق {4, 6, 8, 12} × أقل ورقة {50, 200}</td><td>مفيش</td></tr>
+<tr><td>Random Forest</td><td>200 شجرة، العمق {10, 16}، أقل ورقة 20</td><td><code>class_weight=balanced_subsample</code></td></tr>
+<tr><td>XGBoost</td><td>300 شجرة، العمق {4, 6}، learning rate 0.05</td><td><code>scale_pos_weight</code> = السالب ÷ الموجب</td></tr>
+<tr><td>LightGBM</td><td>300 شجرة، أوراق {15, 63}، learning rate 0.05</td><td><code>class_weight=balanced</code></td></tr>
+</table></div>
+<p>لكل دوا بنجرب كل الإعدادات، وبناخد اللي جابت أعلى AUROC على الـ validation. علاج الـ imbalance معناه إننا بنخلي الموديل ياخد غلطته في الحالة المقاومة النادرة بجدية أكبر، بدل ما يتعلم يقول "حساسة" على طول.</p>
+</div></section>
+
+<section class="band" id="metrics"><div class="wrap">
+<h2>7. بنقيس إزاي: AUROC مش accuracy</h2>
+<div class="cols">
+<div class="card warn"><h3>ليه مش accuracy؟</h3><p>في Ertapenem المقاومة 0.5% بس من سنين الـ test. موديل غبي بيقول "حساسة" لكل الناس هياخد accuracy 99.5%، ومع ذلك مبيفيدش بحاجة.</p></div>
+<div class="card"><h3>AUROC</h3><p>هات مزرعة مقاومة ومزرعة حساسة بشكل عشوائي. الـ AUROC هو احتمال إن الموديل يدي المقاومة رقم أعلى. <b>0.5</b> يعني تخمين، و<b>1</b> يعني مثالي.</p></div>
+<div class="card"><h3>PR-AUC</h3><p>بيركز على الحالات المقاومة بس: لما الموديل يقول "مقاومة"، بيصيب قد إيه، وبيلقط كام حالة منهم. مفيد لما الحالات المقاومة تبقى قليلة.</p></div>
+<div class="card"><h3>Calibration و Brier score</h3><p>لما الموديل يقول "85% هينفع"، لازم فعلًا 85 من كل 100 مريض زيه الدوا ينفع معاهم. الـ class weights بتبوظ ده، فبنصلحه بـ <b>isotonic calibration</b> على سنين الـ validation. الـ Brier score بيقيس الصدق ده (أقل أحسن)، ونزل <b>28%</b> بعد الـ calibration.</p></div>
+</div>
+</div></section>
+
+<section class="band tint" id="results"><div class="wrap">
+<h2>8. نتايج الموديلات: Random Forest الأحسن، ومتوسط 0.732</h2>
+<div class="scroll"><table>
+<tr><th>الموديل</th><th class="num">AUROC empirical</th><th class="num">AUROC organism</th><th class="num">PR-AUC empirical</th><th class="num">PR-AUC organism</th></tr>
+<tr><td>Logistic Regression</td><td class="num">0.715</td><td class="num">0.812</td><td class="num">0.378</td><td class="num">0.526</td></tr>
+<tr><td>Decision Tree</td><td class="num">0.711</td><td class="num">0.798</td><td class="num">0.353</td><td class="num">0.489</td></tr>
+<tr class="hl"><td>Random Forest</td><td class="num">0.734</td><td class="num">0.811</td><td class="num">0.395</td><td class="num">0.514</td></tr>
+<tr><td>XGBoost</td><td class="num">0.725</td><td class="num">0.819</td><td class="num">0.390</td><td class="num">0.538</td></tr>
+<tr><td>LightGBM</td><td class="num">0.726</td><td class="num">0.819</td><td class="num">0.390</td><td class="num">0.538</td></tr>
+</table></div>
+<p>الأرقام دي متوسط الـ 28 دوا على سنين الـ test. بعد كده، لكل دوا لوحده اخترنا الموديل اللي جاب أعلى AUROC على الـ validation: <b>Random Forest في 15 دوا، LightGBM في 7، XGBoost في 4، Logistic Regression في 2</b>. ده الموديل النهائي لكل دوا، وبعد الـ calibration متوسطهم <b>0.732</b>:</p>
+<div class="key" style="margin-top:8px"><span><i class="Access"></i>Access</span><span><i class="Watch"></i>Watch</span><span><i class="Reserve"></i>Reserve</span><span>المحور بيبدأ من 0.5 (التخمين)</span></div>
+<div class="bars" id="aucbars"></div>
+<p><b>نقرأها إزاي:</b> الأدوية اللي بتتختبر على نوع بكتيريا محدد (زي Amikacin 0.94) سهل نتوقعها. أدوية البول الأساسية (Nitrofurantoin و TMP/SMX و Amox/Clav) أصعب، حوالي 0.66 لـ 0.68. وأضعف واحد Ampicillin/Sulbactam (0.585)، وهو أصلًا مش في قوايم الاقتراح. ولو دوا في القايمة موديله أقل من 0.65، بيتشال بالقاعدة اللي في القسم الجاي.</p>
+</div></section>
+
+<section class="band" id="recommend"><div class="wrap">
+<h2>9. الاقتراح: نبدأ بالأضيق ونوسّع لو محتاجين</h2>
+<h3>تصنيف WHO AWaRe</h3>
+<div class="cols">
+<div class="card"><h3><span class="chip Access">Access</span> أدوية ضيقة</h3><p>الاختيار الأول. أقل خطر إنها تعمل مقاومة. زي Nitrofurantoin و Cefazolin.</p></div>
+<div class="card"><h3><span class="chip Watch">Watch</span> أدوية أوسع</h3><p>نستخدمها لما نحتاج. زي Ciprofloxacin و Ceftriaxone و Meropenem.</p></div>
+<div class="card"><h3><span class="chip Reserve">Reserve</span> آخر حل</h3><p>للحالات الصعبة جدًا بس. زي Linezolid و Aztreonam.</p></div>
+</div>
+<h3>قايمة الأدوية لكل نوع عينة</h3>
+<p>بدأنا بترتيب طبي من الأضيق للأوسع، وبعدين الدوا بيفضل في القايمة بشرطين:</p>
+<div class="cols">
+<div class="card"><h3>الشرط 1: المعمل بيختبره كفاية</h3><p>الدوا اتختبر على 35% على الأقل من مزارع النوع ده في الـ train. السبب: لو دوا اتختبر على 10% بس، غالبًا دول مرضى مختلفين (حالات معقدة)، فاحتماله مش هيوصف المريض العادي. ده اسمه <b>selection bias</b>.</p></div>
+<div class="card"><h3>الشرط 2: الموديل كويس كفاية</h3><p>AUROC على الـ validation ≥ 0.65. مش هنقترح دوا موديله ضعيف.</p></div>
+</div>
+<div class="scroll"><table>
+<tr><th>العينة</th><th>القايمة النهائية (من الأضيق للأوسع)</th></tr>
+<tr><td>بول</td><td dir="ltr" style="text-align:right">Nitrofurantoin, TMP/SMX, Cefazolin, Amox/Clav, Gentamicin, Ciprofloxacin, Levofloxacin, Ceftriaxone, Pip/Tazo, Ertapenem, Meropenem</td></tr>
+<tr><td>دم</td><td dir="ltr" style="text-align:right">Ceftriaxone, Pip/Tazo, Cefepime, Meropenem</td></tr>
+<tr><td>صدر</td><td dir="ltr" style="text-align:right">Levofloxacin, Cefepime, Meropenem</td></tr>
+</table></div>
+<p>في الصدر، Pip/Tazo اتشال لأنه معداش الشروط. وفي الدم والصدر مفيش ولا دوا Access عدّى الشروط، عشان كده كل اقتراحاتهم Watch.</p>
+<h3>الكود نفسه (في <code>common.py</code>)</h3>
+<pre>def recommend(p_works, ladder, threshold=0.80):
+    for ab in ladder:              # from narrow to broad
+        if p_works.get(ab, 0.0) >= threshold:
+            return ab              # first drug that is likely enough to work
+    return None                    # nothing safe enough: no recommendation</pre>
+<p><code>p_works</code> = 1 ناقص احتمال المقاومة بعد الـ calibration. ولو مفيش ولا دوا وصل للـ threshold، البرنامج مبيقترحش حاجة بدل ما يجبر نفسه على اختيار.</p>
+</div></section>
+
+<section class="band tint" id="recresults"><div class="wrap">
+<h2>10. نتايج الاقتراح: في البول أحسن من أي قاعدة ثابتة ضيقة</h2>
+<p><b>اختبرناه إزاي:</b> رجعنا لسنين الـ test (2022 لـ 2024). لكل مزرعة، البرنامج اقترح دوا، وبعدين بصينا في نتيجة المعمل الحقيقية. لو المعمل كان اختبر الدوا ده نقدر نعرف هل نفع (S) ولا لأ (R)، ودي اسمها حالة <b>checkable</b>. وقارنا بالبديل اللي الدكاترة ممكن يعملوه: "ادي دوا واحد ثابت لكل الناس".</p>
+<h3>البول: نسبة الحالات اللي الدوا المقترح نفع فيها</h3>
+<div class="bars" id="urinebars"></div>
+<div class="cols">
+<div class="card"><h3>المعنى</h3><p>عند 85%، البرنامج اختار دوا نفع في <b>90.1%</b>، وده أحسن من إنك تدي Nitrofurantoin لكل الناس (78.1%) أو حتى Ceftriaxone (89.4%). و<b>92%</b> من اختياراته كانت أدوية Access ضيقة.</p></div>
+<div class="card warn"><h3>طب و Meropenem؟</h3><p>Meropenem لكل الناس نفع 99.6%، بس ده دوا آخر حل. استخدامه في كل التهاب بول هو بالظبط الإسراف اللي بيعمل المقاومة.</p></div>
+<div class="card"><h3>البرنامج بيفرّق فعلًا</h3><p>لما قال إن Nitrofurantoin آمن (≥ 80%)، 14.0% بس من المزارع دي طلعت مقاومة. ولما قرر ينقل للدوا اللي بعده، 32.9% طلعت مقاومة، يعني أكتر من الضعف.</p></div>
+</div>
+<h3>الدم والصدر</h3>
+<div class="scroll"><table>
+<tr><th>العينة</th><th>الطريقة</th><th class="num">نفع</th><th class="num">checkable</th></tr>
+<tr class="hl"><td>دم</td><td>البرنامج عند 80%</td><td class="num">89.1%</td><td class="num">55%</td></tr>
+<tr><td>دم</td><td>Ceftriaxone لكل الناس</td><td class="num">86.4%</td><td class="num">56%</td></tr>
+<tr><td>دم</td><td>Pip/Tazo لكل الناس</td><td class="num">93.6%</td><td class="num">45%</td></tr>
+<tr><td>دم</td><td>Meropenem لكل الناس</td><td class="num">98.5%</td><td class="num">55%</td></tr>
+<tr class="hl"><td>صدر</td><td>البرنامج عند 80%</td><td class="num">90.2%</td><td class="num">60%</td></tr>
+<tr><td>صدر</td><td>Levofloxacin لكل الناس</td><td class="num">72.9%</td><td class="num">85%</td></tr>
+<tr><td>صدر</td><td>Meropenem لكل الناس</td><td class="num">89.4%</td><td class="num">49%</td></tr>
+</table></div>
+<p>في الدم البرنامج أحسن من Ceftriaxone (الاختيار المعتاد) بس أقل من الأدوية الأوسع. في الصدر أحسن من كل الاختيارات الثابتة. بس هنا حوالي نص الاقتراحات بس اللي نقدر نتأكد منها، وكلها Watch. وفي الصدر، البرنامج مقترحش حاجة في 8% من الحالات عند 80%.</p>
+<h3>نختار أنهي threshold؟</h3>
+<div class="scroll"><table>
+<tr><th>الـ threshold</th><th class="num">نفع (بول)</th><th class="num">أدوية Access</th><th>أكتر دوا اختاره</th></tr>
+<tr><td>80%</td><td class="num">86.4%</td><td class="num">95%</td><td>Nitrofurantoin</td></tr>
+<tr class="hl"><td>85% (المقترح)</td><td class="num">90.1%</td><td class="num">92%</td><td>Gentamicin، وبعده Nitrofurantoin</td></tr>
+<tr><td>90%</td><td class="num">92.2%</td><td class="num">89%</td><td>Gentamicin</td></tr>
+</table></div>
+<p>كل ما الـ threshold يعلى، البرنامج بيطلب ثقة أكبر، فبينقل لأدوية أوسع أكتر. اقترحنا 85% لأنه بيغلب Ceftriaxone وفي نفس الوقت محافظ على أغلب الاختيارات ضيقة. <b>ملحوظة:</b> Gentamicin بيطلع كتير عند 85% و90%، وهو Access بس حقنة. ده محتاج رأي دكتور، وهو مكتوب في الـ limitations.</p>
+</div></section>
+
+<section class="band" id="shap"><div class="wrap">
+<h2>11. SHAP: البرنامج بيقول ليه</h2>
+<p><b>SHAP</b> بيقول لكل مريض: كل feature زوّدت احتمال المقاومة ولا قللته، وبقد إيه. في المريض اللي في التقرير (Figure 11)، أكبر سبب لتوقع مقاومة Ciprofloxacin كان إن عنده نتيجة R قديمة لـ Ciprofloxacin (+0.89)، وبعدها إنه أخد مضاد من 5 أيام (+0.25).</p>
+<div class="scroll"><table>
+<tr><th>الدوا</th><th>أهم 3 features (بالترتيب)</th></tr>
+<tr><td>Nitrofurantoin</td><td>مقاومة قديمة لـ Nitrofurantoin، السن، Klebsiella قبل كده</td></tr>
+<tr><td>TMP/SMX</td><td>مضاد combination قبل كده، عينة صدر، الأيام من آخر مضاد</td></tr>
+<tr><td>Ciprofloxacin</td><td>مقاومة قديمة لـ Ciprofloxacin، السن، الأيام من آخر مضاد</td></tr>
+<tr><td>Ceftriaxone</td><td>الأيام من آخر مضاد، مقاومة قديمة لـ Ceftriaxone، عدد المقاومات القديمة</td></tr>
+<tr><td>Pip/Tazo</td><td>الأيام من آخر مضاد، مقاومة قديمة لـ Ceftazidime، عدد المقاومات القديمة</td></tr>
+<tr><td>Meropenem</td><td>عينة صدر، عينة بول، مقاومة قديمة لـ Meropenem</td></tr>
+</table></div>
+<ul><li>أقوى إشارة: مقاومة قديمة لنفس الدوا أو دوا قريب منه. وده منطقي طبيًا.</li><li>بعدها: مضاد حيوي قريب (كل ما الأيام تقل، المقاومة تزيد)، والبكتيريا القديمة، والسن.</li><li>نوع البكتيريا الحالي مش موجود خالص، وده دليل إن مفيش leakage.</li></ul>
+</div></section>
+
+<section class="band tint" id="fairness"><div class="wrap">
+<h2>12. Fairness: الأداء قريب بين الستات والرجالة والأعمار</h2>
+<div class="cols">
+<div><div class="scroll"><table>
+<tr><th>المجموعة</th><th class="num">متوسط AUROC</th></tr>
+<tr><td>ستات</td><td class="num">0.722</td></tr><tr><td>رجالة</td><td class="num">0.732</td></tr>
+<tr><td>18 لـ 44 سنة</td><td class="num">0.743</td></tr><tr><td>45 لـ 64</td><td class="num">0.734</td></tr><tr><td>65 وأكبر</td><td class="num">0.712</td></tr>
+</table></div></div>
+<div><div class="scroll"><table>
+<tr><th>اقتراحات نفعت (80%)</th><th class="num">بول</th><th class="num">دم</th><th class="num">صدر</th></tr>
+<tr><td>ستات</td><td class="num">86.2%</td><td class="num">90.7%</td><td class="num">90.9%</td></tr>
+<tr><td>رجالة</td><td class="num">87.1%</td><td class="num">87.7%</td><td class="num">89.5%</td></tr>
+<tr><td>18 لـ 44</td><td class="num">87.1%</td><td class="num">88.4%</td><td class="num">92.1%</td></tr>
+<tr><td>45 لـ 64</td><td class="num">87.1%</td><td class="num">86.6%</td><td class="num">89.3%</td></tr>
+<tr><td>65 وأكبر</td><td class="num">85.8%</td><td class="num">90.4%</td><td class="num">89.5%</td></tr>
+</table></div></div>
+</div>
+<p>الفرق بين الستات والرجالة حوالي 0.01 بس، والأداء أقل شوية مع الأكبر من 65. فيه فروق أكبر في أدوية قليلة عيناتها صغيرة (زي Penicillin و Meropenem). والأهم للمريض إن نسبة الاقتراحات اللي نفعت قريبة في كل المجموعات، بين حوالي 86% و92%.</p>
+</div></section>
+
+<section class="band" id="dashboard"><div class="wrap">
+<h2>13. الـ Dashboard: الشاشة اللي الدكتور هيستخدمها</h2>
+<div class="cols">
+<div class="card"><h3>بيدخل إيه</h3><p>نوع العينة، السن، النوع، القسم، المضادات القديمة وإمتى، المقاومات القديمة، البكتيريا القديمة، والإجراءات. لو مش عارف عدد الأيام، البرنامج بيحط قيمة نموذجية.</p></div>
+<div class="card"><h3>بيطلع إيه</h3><p>الدوا المقترح ومجموعته في AWaRe وفرصة إنه ينفع، والقايمة كلها بالأرقام، وأهم أسباب SHAP، و"ليه مش الدوا الأول؟". وفيه تابة لتطور المقاومة بالسنين، وتابة فيها كل تفاصيل الموديل.</p></div>
+</div>
+<pre>streamlit run app\app.py
+http://localhost:8501/?example=1      (opens with the example patient)</pre>
+<p>الـ dashboard بيقرا الموديلات من <code>app/assets</code>، والملف ده بيتعمل بـ <code>python app\build_assets.py</code>. ولو عايزه أونلاين: ارفع المشروع على GitHub، وفي share.streamlit.io اختار <code>app/app.py</code>. ومكتوب في كل صفحة إنه research prototype مش جهاز طبي.</p>
+<p>ولو عايز تشغله بـ Docker: <code>docker build -t amr-dashboard .</code> وبعدين <code>docker run -p 8501:8501 amr-dashboard</code>.</p>
+</div></section>
+
+<section class="band tint" id="files"><div class="wrap">
+<h2>14. الملفات والكود: كل ملف بيعمل إيه</h2>
+<pre>Grad DEPI/
+├─ app/                       the dashboard
+│   ├─ app.py                 the Streamlit app
+│   ├─ build_assets.py        copies the final models for the app
+│   ├─ assets/                final models + small tables the app reads
+│   └─ requirements.txt
+├─ data/
+│   ├─ clean_full.csv         the cleaned data, one row per culture
+│   ├─ clean_info.json        feature lists, targets, fill values
+│   └─ raw/                   raw ARMD files (for the cleaning step)
+├─ models/                    saved models: logreg/ tree/ rf/ xgb/ lgbm/ final/
+├─ notebooks/
+│   ├─ common.py              shared code: load, split, features, recommend()
+│   ├─ training.py            the training loop used by the 3 new model notebooks
+│   ├─ 9 notebooks            (order below)
+│   └─ legacy/                the team's original commonCode.ipynb
+├─ results/                   every result table, and figures/
+├─ archive/random_split/      the team's first run (random split), for comparison
+├─ docs/                      report, slides, guides, proposal/, ideas/
+├─ Dockerfile, .dockerignore  run the dashboard in a container
+├─ .gitignore                 what not to upload to GitHub
+├─ README.md                  how to set up and run everything
+└─ requirements.txt</pre>
+<h3>ترتيب التشغيل</h3>
+<div class="scroll"><table>
+<tr><th class="num">#</th><th>الـ notebook</th><th>بيعمل إيه</th></tr>
+<tr><td class="num">1</td><td>LogisticRegressionModel</td><td>baseline: 28 دوا × نسختين</td></tr>
+<tr><td class="num">2</td><td>DesicionTreeModel</td><td>baseline تاني</td></tr>
+<tr><td class="num">3</td><td>RandomForestModel</td><td>Random Forest بـ class weights</td></tr>
+<tr><td class="num">4</td><td>XGBoostModel</td><td>XGBoost بـ scale_pos_weight</td></tr>
+<tr><td class="num">5</td><td>LightGBMModel</td><td>LightGBM بـ class weights</td></tr>
+<tr><td class="num">6</td><td>Evaluation</td><td>بيقارن كل الموديلات (AUROC و PR-AUC و F1)</td></tr>
+<tr><td class="num">7</td><td>Recommendation</td><td>أحسن موديل لكل دوا، الـ calibration، القوايم، والمقارنة بالقواعد الثابتة</td></tr>
+<tr><td class="num">8</td><td>Explainability</td><td>رسومات SHAP</td></tr>
+<tr><td class="num">9</td><td>Fairness</td><td>الأداء حسب النوع والسن</td></tr>
+</table></div>
+<h3>أهم الدوال في <code>common.py</code></h3>
+<dl>
+<dt>load()</dt><dd>بيقرا الداتا ويعمل التقسيم بالسنين.</dd>
+<dt>temporal_split()</dt><dd>سنة ≤ 2019 train، و2020 و2021 validation، والباقي test.</dd>
+<dt>get_features()</dt><dd>بيرجع قايمة الـ features (empirical أو organism، core أو extended).</dd>
+<dt>get_xy()</dt><dd>بيرجع الصفوف اللي الدوا اتختبر فيها بس، مع الـ features والـ target.</dd>
+<dt>build_preprocessor()</dt><dd>One-hot للنصوص و scaling للأرقام.</dd>
+<dt>eligible_ladder()</dt><dd>بيطبق الشرطين (35% و 0.65) على القايمة الطبية.</dd>
+<dt>recommend()</dt><dd>بيمشي على القايمة ويرجع أول دوا يعدي الـ threshold.</dd>
+<dt>AWARE, CLINICAL_LADDER</dt><dd>تصنيف WHO لكل دوا، والترتيب الطبي لكل عينة.</dd>
+</dl>
+<h3>التصليحات اللي عملناها في الكود القديم</h3>
+<ul><li>مسار الداتا كان مكتوب ثابت على جهاز واحد، بقى بيتحسب تلقائي (أو من متغير <code>AMR_DATA_DIR</code>).</li><li>التقسيم العشوائي اتغير لتقسيم بالسنين.</li><li>تحليل الهيموجلوبين (<code>lab_median_hgb</code>) كان متخزن بوحدة غلط، فبنقسمه على 1000.</li><li>الـ calibration اتعمل بـ <code>FrozenEstimator</code> لأن الطريقة القديمة (<code>cv="prefit"</code>) اتشالت من scikit-learn 1.9.</li></ul>
+</div></section>
+
+<section class="band" id="notebooks"><div class="wrap">
+<h2>15. الـ 9 notebooks بالتفصيل: كل واحد بيسلّم للي بعده</h2>
+<p>الـ notebooks هي المشروع نفسه. كلها بتقرا من <code>common.py</code>، وبتحط نتايجها في <code>results/</code> والموديلات في <code>models/</code>. بيتقسموا 4 مراحل:</p>
+<div class="steps">
+<div><h3>1 لـ 5: التدريب</h3><p>كل notebook بيدرب نوع موديل واحد على الـ 28 دوا.</p></div>
+<div><h3>6: المقارنة</h3><p>مين الأحسن؟</p></div>
+<div><h3>7: بناء نظام الاقتراح</h3><p>أحسن موديل، و calibration، والقوايم، والاختبار الحقيقي.</p></div>
+<div><h3>8 و 9: الفحص</h3><p>بيقرر ليه؟ وظالم لحد ولا لأ؟</p></div>
+</div>
+
+<h3>من 1 لـ 5: تدريب الموديلات (نفس الطريقة، بس نوع موديل مختلف)</h3>
+<div class="scroll"><table>
+<tr><th class="num">#</th><th>الـ notebook</th><th>الموديل</th><th>الإعدادات اللي بيجربها</th></tr>
+<tr><td class="num">1</td><td>LogisticRegressionModel</td><td>Logistic Regression</td><td><code>C</code> = 0.1 أو 1</td></tr>
+<tr><td class="num">2</td><td>DesicionTreeModel</td><td>Decision Tree</td><td>العمق 4/6/8/12 × أقل ورقة 50/200</td></tr>
+<tr><td class="num">3</td><td>RandomForestModel</td><td>Random Forest (200 شجرة)</td><td>العمق 10 أو 16</td></tr>
+<tr><td class="num">4</td><td>XGBoostModel</td><td>XGBoost (300 شجرة)</td><td>العمق 4 أو 6</td></tr>
+<tr><td class="num">5</td><td>LightGBMModel</td><td>LightGBM (300 شجرة)</td><td>عدد الأوراق 15 أو 63</td></tr>
+</table></div>
+<p>كل واحد فيهم بيعمل الخطوات دي:</p>
+<pre>for each version (empirical = no organism, organism = with organism):
+    for each of the 28 antibiotics:
+        1. keep only the rows where the lab tested this antibiotic
+        2. split: train (to 2019), validation (2020-21), test (2022-24)
+        3. prepare the data (one-hot, scaling), learned from train only
+        4. try every setting, measure AUROC on validation
+        5. keep the best setting and save the model
+        6. save its predictions on validation and test</pre>
+<p>يعني كل notebook بيطلّع 28 × 2 = <b>56 موديل</b>. ولو أخدنا Random Forest مثال (اسمه المختصر <code>rf</code>)، بيطلّع:</p>
+<div class="scroll"><table>
+<tr><th>الملف</th><th>فيه إيه</th></tr>
+<tr><td><code>models/rf/empirical/Ciprofloxacin.joblib</code></td><td>الموديل نفسه متخزن، واحد لكل دوا ولكل نسخة</td></tr>
+<tr><td><code>results/rf_probs.csv</code></td><td>احتمال المقاومة لكل مزرعة، جنب النتيجة الحقيقية</td></tr>
+<tr><td><code>results/rf_params.csv</code></td><td>أحسن إعداد لكل دوا، والـ AUROC بتاعه على الـ validation</td></tr>
+<tr><td><code>results/rf_top_features.csv</code></td><td>أهم 5 features لكل دوا</td></tr>
+</table></div>
+<p><b>فرق صغير:</b> 1 و 2 هما كود الفريق الأصلي، والـ loop مكتوب جواهم. أما 3 و 4 و 5 فبيستخدموا دالة واحدة مشتركة اسمها <code>train_all()</code> في <code>training.py</code>. النتيجة واحدة، بس الكود أقصر.</p>
+<div class="card"><p style="margin:0"><b>تشبيه:</b> 5 طلبة مختلفين ذاكروا نفس المنهج (2007 لـ 2019). كل واحد حل امتحان تجريبي (2020 و 2021) عشان يختار أحسن طريقة مذاكرة، وبعدين كتب إجاباته على الامتحان النهائي (2022 لـ 2024).</p></div>
+
+<h3>6. Evaluation: مين الأحسن؟</h3>
+<p><b>بياخد:</b> ملفات <code>*_probs.csv</code> من الخمسة. <b>وبيعمل:</b> لكل موديل ولكل دوا ولكل نسخة، بيحسب على سنين الـ test: AUROC (بيفرّق قد إيه)، و PR-AUC (شاطر قد إيه في الحالات المقاومة النادرة)، و F1 و precision و recall (لو حولنا الاحتمال لـ "مقاوم" أو "حساس").</p>
+<div class="scroll"><table>
+<tr><th>الملف</th><th>فيه إيه</th></tr>
+<tr><td><code>final_results.csv</code></td><td>كل الأرقام لكل موديل × دوا × نسخة</td></tr>
+<tr><td><code>summary_by_model.csv</code></td><td>المتوسط لكل موديل. من هنا جه إن Random Forest الأحسن (0.734)</td></tr>
+<tr><td><code>best_models.csv</code></td><td>أحسن موديل لكل دوا</td></tr>
+<tr><td><code>organism_gain.csv</code></td><td>معرفة البكتيريا بتزوّد الأداء قد إيه (من حوالي 0.73 لـ 0.81)</td></tr>
+<tr><td><code>eval_mean_auroc.png</code>، <code>eval_auroc_per_antibiotic.png</code></td><td>رسمتين للمقارنة</td></tr>
+</table></div>
+<div class="card"><p style="margin:0"><b>تشبيه:</b> المصحح اللي بيصحح امتحانات الخمس طلبة ويطلّع ترتيبهم.</p></div>
+
+<h3>7. Recommendation: أهم notebook</h3>
+<p>ده اللي بيحوّل التوقعات لـ "ادي الدوا ده"، وفيه 6 خطوات:</p>
+<div class="steps">
+<div><h3>أحسن موديل لكل دوا</h3><p>بيقرا كل <code>*_params.csv</code>، ولكل دوا بياخد الموديل اللي جاب أعلى AUROC على الـ <b>validation</b>، مش الـ test، عشان ميبقاش غش. النتيجة: RF في 15، و LightGBM في 7، و XGBoost في 4، و LR في 2.</p></div>
+<div><h3>Calibration</h3><p>بيصلح الأرقام بـ isotonic regression على الـ validation، عشان 85% تبقى فعلًا حوالي 85%. الـ Brier اتحسن 28%. بيحفظ <code>models/final/*.joblib</code> (اللي الـ dashboard بيستخدمها)، و <code>final_models.csv</code>، و <code>calibration.png</code>.</p></div>
+<div><h3>القوايم</h3><p>بياخد الترتيب الطبي من <code>common.py</code>، ويطبق الشرطين: الدوا اتختبر على 35% على الأقل، والـ AUROC بتاعه ≥ 0.65. بيحفظ <code>ladders.json</code>.</p></div>
+<div><h3>التوقع على الـ test</h3><p>لكل مزرعة في 2022 لـ 2024، بيحسب فرصة إن كل دوا في القايمة ينفع (1 ناقص احتمال المقاومة).</p></div>
+<div><h3>الاختبار الحقيقي</h3><p>بيشغّل <code>recommend()</code> عند 80% و 85% و 90%، ويبص في نتيجة المعمل: الدوا نفع ولا لأ؟ وبيقارن بإنك تدي دوا ثابت لكل الناس. بيحفظ <code>recommendation_results.csv</code> (منه جه رقم 90.1%)، و <code>recommendation_tradeoff.png</code>.</p></div>
+<div><h3>هل بيفرّق فعلًا؟</h3><p>في البول: لما قال إن Nitrofurantoin آمن، 14% بس طلعوا مقاومين. ولما نقل للدوا اللي بعده، 32.9% طلعوا مقاومين. بيحفظ <code>nitrofurantoin_escalation.csv</code>.</p></div>
+</div>
+<div class="card"><p style="margin:0"><b>تشبيه:</b> بعد ما عرفنا أحسن طالب في كل مادة، بنعمل منهم لجنة استشارية ونختبرها على حالات حقيقية.</p></div>
+
+<h3>8. Explainability: الموديل بيقرر ليه؟</h3>
+<p><b>بياخد:</b> الموديلات النهائية لـ 6 أدوية مهمة: Nitrofurantoin و TMP/SMX و Ciprofloxacin و Ceftriaxone و Pip/Tazo و Meropenem. <b>وبيعمل:</b> بيحسب SHAP على 600 مزرعة من الـ test لكل دوا، يعني كل feature زودت احتمال المقاومة ولا قللته، وبقد إيه.</p>
+<div class="scroll"><table>
+<tr><th>الملف</th><th>فيه إيه</th></tr>
+<tr><td><code>shap_top_features.csv</code></td><td>أهم الـ features لكل دوا</td></tr>
+<tr><td><code>shap_{antibiotic}.png</code></td><td>رسمة لكل دوا، كل نقطة فيها مريض</td></tr>
+<tr><td><code>shap_waterfall_cipro.png</code></td><td>مريض واحد: ليه الموديل توقع إن عنده مقاومة لـ Cipro</td></tr>
+</table></div>
+<p><b>آخر خلية بتفحص الـ leakage:</b> بتدور هل في أي feature اسمها بيبدأ بـ <code>organism</code> بين أهم الـ features. النتيجة: مفيش، يعني البكتيريا الحالية مدخلتش الموديل.</p>
+
+<h3>9. Fairness: البرنامج ظالم لحد؟</h3>
+<p><b>بياخد:</b> الموديلات النهائية وسنين الـ test، وبيحوّل النوع (1 = راجل، 0 = ست) والسن لمجموعات: 18 لـ 44، و 45 لـ 64، و 65+. <b>وبيعمل حاجتين:</b></p>
+<ul>
+<li>الـ AUROC لكل دوا في كل مجموعة. الستات 0.722، والرجالة 0.732، وكبار السن أقل شوية (0.712). بيحفظ <code>fairness_by_group.csv</code> و <code>fairness_gaps.csv</code> و <code>fairness_gaps.png</code>.</li>
+<li>نسبة الاقتراحات اللي نفعت لكل مجموعة عند 80%، وطلعت بين 86% و 92% في كل المجموعات. بيحفظ <code>fairness_recommendation.csv</code>.</li>
+</ul>
+
+<h3>ترتيب التشغيل ليه مهم</h3>
+<pre>1, 2, 3, 4, 5   run first (they build the models)
+      6         needs 1-5
+      7         needs 1-5
+    8, 9        need 7 (they use the final models)
+then: python app\build_assets.py   (copies the final models into the dashboard)</pre>
+</div></section>
+
+<section class="band tint" id="limits"><div class="wrap">
+<h2>16. الحدود: اللي المشروع لسه مثبتهوش</h2>
+<ul>
+<li>الداتا من مستشفى واحد في أمريكا. مستشفى في مصر نسب المقاومة فيه مختلفة ومحتاج يتدرب على داتا محلية.</li>
+<li>نقدر نتأكد من الاقتراح بس لو المعمل اختبر الدوا ده (93% في البول، حوالي النص في الدم والصدر).</li>
+<li>البرنامج بيقترح دوا واحد، وعلاج الدم والصدر ساعات بيبقى دوائين مع بعض.</li>
+<li>القوايم محدش من دكاترة الأمراض المعدية راجعها لسه (مثلًا Gentamicin حقنة).</li>
+<li>الـ features جت من داتا متنضفة بفترات زمنية ثابتة. مقارنة فترات 30 و90 و365 يوم محتاجة الملفات الخام، ودي في الـ future work.</li>
+<li>الدراسة retrospective: قارنا بقواعد ثابتة، مش بقرارات الدكاترة الحقيقية.</li>
+</ul>
+</div></section>
+
+<section class="band" id="qa"><div class="wrap">
+<h2>17. أسئلة اللجنة المتوقعة وإجاباتها</h2>
+<div class="qa">
+<div><b>ليه مستخدمتوش accuracy؟</b>لأن الداتا imbalanced. في Ertapenem موديل بيقول "حساسة" لكل الناس هياخد 99.5% accuracy ومبيفيدش. AUROC بيقيس قدرة الموديل يفرّق بين المقاوم والحساس.</div>
+<div><b>ليه قسمتوا بالسنين مش عشوائي؟</b>لأن البرنامج هيتستخدم على مرضى جايين. التقسيم العشوائي بيخلي الموديل يتعلم من المستقبل، وكان بيدي 0.753 بدل 0.715 الحقيقية.</div>
+<div><b>إيه هو الـ data leakage وعملتوا إيه عشانه؟</b>معلومة مش موجودة وقت القرار. شلنا نوع البكتيريا الحالي، وكل الـ features محسوبة قبل يوم الطلب، والـ preprocessing بيتعلم من الـ train بس. و SHAP أكد إن البكتيريا الحالية مش في أهم الـ features.</div>
+<div><b>ليه Random Forest؟ وليه مش deep learning؟</b>جربنا 5 أنواع، و Random Forest جاب أعلى متوسط (0.734). الداتا جدول أرقام (tabular)، والأشجار بتشتغل كويس جدًا في النوع ده، وسهل نشرحها بـ SHAP. وفي الآخر اخترنا أحسن موديل لكل دوا لوحده.</div>
+<div><b>AUROC 0.73 مش قليل؟</b>إحنا بنتوقع من غير ما نعرف البكتيريا، وده صعب. لما البكتيريا تبقى معروفة الرقم بيوصل 0.81. والمهم النتيجة النهائية: الاقتراح نفع 90.1% في البول، مقابل 78.1% لو اديت Nitrofurantoin لكل الناس.</div>
+<div><b>ليه مش بتقترحوا Meropenem على طول وهو بينفع 99.6%؟</b>لأنه دوا آخر حل. لو كل الناس أخدته البكتيريا هتقاومه، ومش هيبقى عندنا حاجة للحالات الخطيرة. هدفنا أضيق دوا ينفع.</div>
+<div><b>يعني إيه threshold وليه 85%؟</b>أقل فرصة نجاح نقبلها عشان نقترح الدوا. 80% بيدي أدوية أضيق، و90% نجاح أعلى. 85% بيغلب Ceftriaxone ومحافظ على 92% Access. والـ dashboard بيخلي المستخدم يغيره.</div>
+<div><b>ليه محتاجين calibration؟</b>عشان لما البرنامج يقول 85% يبقى فعلًا 85%. الـ class weights بتزوّد الأرقام، والاقتراح معتمد على رقم حدي، فلازم الأرقام تبقى صادقة. الـ Brier score اتحسن 28%.</div>
+<div><b>الحالات اللي المعمل مختبرش فيها الدوا عملتوا فيها إيه؟</b>كل موديل اتدرب على الصفوف اللي دواه اتختبر فيها بس. وفي التقييم بنحسب الحالات اللي نقدر نتأكد منها بس. وعشان الـ selection bias، الدوا لازم يكون اتختبر على 35% على الأقل من مزارع نوع العينة ده.</div>
+<div><b>البرنامج ظالم للستات أو كبار السن؟</b>لأ. الفرق في الـ AUROC بين الستات والرجالة 0.01، وأقل شوية مع الأكبر من 65، ونسبة الاقتراحات اللي نفعت بين 86% و92% في كل المجموعات.</div>
+<div><b>ينفع يتستخدم في مصر؟</b>مش زي ما هو. نسب المقاومة هنا مختلفة، فلازم يتدرب على داتا من مستشفى مصري. الكود جاهز لده، ومكتوب في الـ future work.</div>
+<div><b>ليه 28 موديل منفصل؟</b>كل دوا اتختبر على مجموعة مرضى مختلفة، وكل واحد محتاج إعدادات وموديل مختلف. فده أبسط وأوضح، وسمح لنا نختار أحسن نوع موديل لكل دوا.</div>
+<div><b>ليه كل اقتراحات الدم والصدر Watch؟</b>لأن ولا دوا Access في الأنواع دي عدّى الشرطين (المعمل بيختبره كفاية، والموديل كويس كفاية).</div>
+<div><b>الـ cleaning اتعمل إزاي؟</b>الفريق عمل جدول متنضف (clean_full.csv) بيجمع ملفات ARMD الخام في صف لكل مزرعة، بفترات تاريخ ثابتة. إعادة بنائه من الملفات الخام ومقارنة فترات 30 و90 و365 يوم هي أول خطوة في الـ future work.</div>
+</div>
+</div></section>
+
+<section class="band tint" id="glossary"><div class="wrap">
+<h2>18. القاموس</h2>
+<dl>
+<dt>AMR</dt><dd>مقاومة المضادات الحيوية: البكتيريا بتتغير لحد ما الدوا ميقتلهاش.</dd>
+<dt>Culture</dt><dd>مزرعة: المعمل بيزرع البكتيريا من العينة.</dd>
+<dt>Susceptibility (R / S)</dt><dd>نتيجة المعمل لكل دوا: R مقاومة، S حساسة (الدوا هينفع).</dd>
+<dt>Empirical therapy</dt><dd>علاج بيبدأ قبل نتيجة المعمل، على أساس الخبرة.</dd>
+<dt>Feature / Target</dt><dd>Feature معلومة بنتوقع بيها. Target الحاجة اللي عايزين نتوقعها.</dd>
+<dt>Train / Validation / Test</dt><dd>داتا للتعلم، وداتا لاختيار الإعدادات، وداتا للحكم النهائي.</dd>
+<dt>Data leakage</dt><dd>الموديل شاف معلومة مش هتبقى موجودة وقت الاستخدام.</dd>
+<dt>Overfitting</dt><dd>الموديل حفظ الـ train بدل ما يفهمه، فبيفشل في داتا جديدة.</dd>
+<dt>Hyperparameter</dt><dd>إعداد بنختاره إحنا قبل التدريب، زي عمق الشجرة.</dd>
+<dt>Class imbalance</dt><dd>نوع من النتايج (المقاومة) نادر جدًا مقارنة بالتاني.</dd>
+<dt>One-hot / Scaling</dt><dd>تحويل النصوص لأعمدة 0/1، وتوحيد مقياس الأرقام.</dd>
+<dt>AUROC</dt><dd>احتمال إن الموديل يدي حالة مقاومة رقم أعلى من حالة حساسة. 0.5 تخمين و1 مثالي.</dd>
+<dt>PR-AUC</dt><dd>مقياس بيركز على الحالات المقاومة النادرة.</dd>
+<dt>Calibration</dt><dd>تصحيح الاحتمالات عشان 85% تبقى فعلًا 85%.</dd>
+<dt>Brier score</dt><dd>متوسط مربع الفرق بين الاحتمال والنتيجة. أقل أحسن.</dd>
+<dt>Threshold</dt><dd>أقل فرصة نجاح نقبلها عشان نقترح الدوا.</dd>
+<dt>WHO AWaRe</dt><dd>تصنيف الأدوية: Access ضيقة، Watch أوسع، Reserve آخر حل.</dd>
+<dt>Ladder</dt><dd>قايمة الأدوية مرتبة من الأضيق للأوسع لكل نوع عينة.</dd>
+<dt>Selection bias</dt><dd>الداتا مش بتمثل كل المرضى لأن المعمل بيختار يختبر إيه.</dd>
+<dt>SHAP</dt><dd>طريقة بتقول كل feature أثرت في التوقع قد إيه وفي أنهي اتجاه.</dd>
+<dt>Fairness</dt><dd>التأكد إن الأداء قريب في كل المجموعات (النوع والسن).</dd>
+<dt>joblib</dt><dd>صيغة بنحفظ بيها الموديل المتدرب في ملف.</dd>
+<dt>Streamlit</dt><dd>مكتبة Python بنعمل بيها الـ dashboard.</dd>
+</dl>
+<footer><p>كل الأرقام في الصفحة دي من نتايج المشروع الحقيقية (سنين الـ test من 2022 لـ 2024)، ونفس اللي في التقرير والـ slides.</p></footer>
+</div></section>
+
+<script>
+{
+const LADDER=[["Nitrofurantoin","Access",61],["TMP/SMX","Access",77],["Cefazolin","Access",90],["Amox/Clav","Access",85],["Gentamicin","Access",97],["Ciprofloxacin","Watch",53],["Levofloxacin","Watch",58],["Ceftriaxone","Watch",92],["Pip/Tazo","Watch",96],["Ertapenem","Watch",100],["Meropenem","Watch",100]];
+const AUC=[["Amikacin","Access",0.94,"RF"],["Linezolid","Reserve",0.907,"RF"],["Meropenem","Watch",0.897,"RF"],["Vancomycin","Watch",0.848,"RF"],["Cefepime","Watch",0.836,"RF"],["Moxifloxacin","Watch",0.792,"LightGBM"],["Oxacillin","Access",0.762,"RF"],["Ceftazidime","Watch",0.745,"RF"],["Ceftriaxone","Watch",0.738,"RF"],["Ciprofloxacin","Watch",0.737,"XGBoost"],["Cefazolin","Access",0.733,"RF"],["Aztreonam","Reserve",0.728,"RF"],["Penicillin","Access",0.722,"LightGBM"],["Erythromycin","Watch",0.718,"LightGBM"],["Ertapenem","Watch",0.718,"LR"],["Gentamicin","Access",0.70,"RF"],["Levofloxacin","Watch",0.70,"LightGBM"],["Cefoxitin","Watch",0.693,"RF"],["Pip/Tazo","Watch",0.692,"RF"],["Imipenem","Watch",0.689,"LR"],["Tobramycin","Watch",0.681,"RF"],["Nitrofurantoin","Access",0.678,"RF"],["Clindamycin","Access",0.671,"XGBoost"],["Amox/Clav","Access",0.666,"XGBoost"],["Ampicillin","Access",0.665,"LightGBM"],["TMP/SMX","Access",0.66,"LightGBM"],["Tetracycline","Access",0.609,"LightGBM"],["Amp/Sulbactam","Access",0.585,"XGBoost"]];
+const URINE=[["البرنامج عند 80%",86.4,1],["البرنامج عند 85%",90.1,1],["البرنامج عند 90%",92.2,1],["Nitrofurantoin لكل الناس",78.1,0],["TMP/SMX لكل الناس",78.1,0],["Ciprofloxacin لكل الناس",79.7,0],["Ceftriaxone لكل الناس",89.4,0],["Meropenem لكل الناس",99.6,0]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lad=document.getElementById("ladder"),thr=document.getElementById("thr"),thrv=document.getElementById("thrv"),verdict=document.getElementById("verdict");
+function drawLadder(){
+  const t=+thr.value;thrv.textContent=t+"%";
+  const pick=LADDER.findIndex(d=>d[2]>=t);
+  lad.innerHTML=LADDER.map((d,i)=>{
+    const cls=i===pick?"pick":(pick>=0&&i>pick?"after":"");
+    const st=i===pick?"ده الاختيار":(pick>=0&&i>pick?"مش محتاجينه":"أقل من الحد، اتعدّى");
+    return `<div class="lr ${cls}"><span class="n">${i+1}</span><span dir="ltr" style="text-align:right">${esc(d[0])}</span><span class="chip ${d[1]}">${d[1]}</span><span class="track"><span class="fill" style="width:${d[2]}%"></span><span class="thr" style="inset-inline-start:${t}%"></span></span><span class="val">${d[2]}%</span><span class="st">${st}</span></div>`}).join("");
+  verdict.innerHTML=pick>=0?`عند ${t}%: البرنامج بيقترح <em dir="ltr">${esc(LADDER[pick][0])}</em> (${LADDER[pick][1]})، فرصة إنه ينفع ${LADDER[pick][2]}%.`:`عند ${t}%: ولا دوا وصل للحد، فمفيش اقتراح.`;
+}
+thr.addEventListener("input",drawLadder);drawLadder();
+document.getElementById("aucbars").innerHTML=AUC.map(d=>`<div class="br"><span dir="ltr" style="text-align:right">${esc(d[0])} <small>${esc(d[3])}</small></span><span class="track"><span class="fill ${d[1]}" style="width:${((d[2]-0.5)/0.5*100).toFixed(1)}%"></span></span><span class="val">${d[2].toFixed(3)}</span></div>`).join("");
+document.getElementById("urinebars").innerHTML=URINE.map(d=>`<div class="br"><span>${esc(d[0])}</span><span class="track"><span class="fill ${d[2]?"":"grey"}" style="width:${((d[1]-50)/50*100).toFixed(1)}%"></span></span><span class="val">${d[1].toFixed(1)}%</span></div>`).join("")+`<p class="note">المحور بيبدأ من 50%. الأخضر البرنامج، والرمادي دوا ثابت لكل الناس.</p>`;
+const yrs=[];for(let y=2007;y<=2024;y++){const c=y<=2019?"y-tr":y<=2021?"y-va":"y-te";yrs.push(`<div class="${c}">${String(y).slice(2)}</div>`)}
+document.getElementById("years").innerHTML=yrs.join("");
+}
+</script>
+</body>
+</html>

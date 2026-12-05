@@ -1,0 +1,24 @@
+sample,strategy,cultures,recommended_%,evaluable_%,success_%,access_%,most_common
+URINE,"model + ladder, threshold 80%",18178,100.0,93.4,86.4,95.1,"{'Nitrofurantoin': 10393, 'Trimethoprim/Sulfamethoxazole': 3631, 'Cefazolin': 1428}"
+URINE,"model + ladder, threshold 85%",18178,100.0,93.4,90.1,92.2,"{'Gentamicin': 5712, 'Nitrofurantoin': 5581, 'Cefazolin': 3714}"
+URINE,"model + ladder, threshold 90%",18178,100.0,93.5,92.2,89.3,"{'Gentamicin': 8847, 'Cefazolin': 6572, 'Piperacillin/Tazobactam': 1244}"
+URINE,always Nitrofurantoin,18178,100.0,95.0,78.1,100.0,{'Nitrofurantoin': 18178}
+URINE,always Trimethoprim/Sulfamethoxazole,18178,100.0,92.9,78.1,100.0,{'Trimethoprim/Sulfamethoxazole': 18178}
+URINE,always Ciprofloxacin,18178,100.0,97.9,79.7,0.0,{'Ciprofloxacin': 18178}
+URINE,always Ceftriaxone,18178,100.0,91.7,89.4,0.0,{'Ceftriaxone': 18178}
+URINE,always Meropenem,18178,100.0,94.4,99.6,0.0,{'Meropenem': 18178}
+BLOOD,"model + ladder, threshold 80%",2492,100.0,54.6,89.1,0.0,"{'Ceftriaxone': 2258, 'Piperacillin/Tazobactam': 227, 'Cefepime': 5}"
+BLOOD,"model + ladder, threshold 85%",2492,100.0,54.0,90.0,0.0,"{'Ceftriaxone': 2075, 'Piperacillin/Tazobactam': 409, 'Cefepime': 5}"
+BLOOD,"model + ladder, threshold 90%",2492,100.0,52.1,91.2,0.0,"{'Ceftriaxone': 1632, 'Piperacillin/Tazobactam': 786, 'Meropenem': 52}"
+BLOOD,always Ceftriaxone,2492,100.0,55.7,86.4,0.0,{'Ceftriaxone': 2492}
+BLOOD,always Ciprofloxacin,2492,100.0,52.9,76.5,0.0,{'Ciprofloxacin': 2492}
+BLOOD,always Piperacillin/Tazobactam,2492,100.0,45.1,93.6,0.0,{'Piperacillin/Tazobactam': 2492}
+BLOOD,always Meropenem,2492,100.0,55.1,98.5,0.0,{'Meropenem': 2492}
+RESPIRATORY,"model + ladder, threshold 80%",1995,92.0,60.3,90.2,0.0,"{'Cefepime': 848, 'Levofloxacin': 826, 'Meropenem': 162}"
+RESPIRATORY,"model + ladder, threshold 85%",1995,91.6,47.9,90.9,0.0,"{'Cefepime': 1436, 'Levofloxacin': 222, 'Meropenem': 169}"
+RESPIRATORY,"model + ladder, threshold 90%",1995,85.5,39.2,92.3,0.0,"{'Cefepime': 1308, 'Meropenem': 397}"
+RESPIRATORY,always Levofloxacin,1995,100.0,85.1,72.9,0.0,{'Levofloxacin': 1995}
+RESPIRATORY,always Ciprofloxacin,1995,100.0,52.0,66.5,0.0,{'Ciprofloxacin': 1995}
+RESPIRATORY,always Cefepime,1995,100.0,48.4,82.7,0.0,{'Cefepime': 1995}
+RESPIRATORY,always Piperacillin/Tazobactam,1995,100.0,45.5,87.7,0.0,{'Piperacillin/Tazobactam': 1995}
+RESPIRATORY,always Meropenem,1995,100.0,49.4,89.4,0.0,{'Meropenem': 1995}

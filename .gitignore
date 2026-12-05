@@ -1,0 +1,16 @@
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# data: download ARMD from Dryad (doi:10.5061/dryad.jq2bvq8kp); clean_full.csv is shared by the team
+data/*.csv
+data/raw/
+
+# outputs the notebooks rebuild (large)
+/models/
+results/*_probs.csv
+/archive/
+
+# keep: results/*.csv summaries, results/figures, app/assets (the dashboard needs them to deploy)

@@ -1,0 +1,3 @@
+model,mode,random,temporal
+logreg,empirical,0.753,0.715
+logreg,organism,0.831,0.812

@@ -1,0 +1,23 @@
+# Current pipeline (baselines + evaluation)
+numpy
+pandas
+scikit-learn
+matplotlib
+joblib
+jupyter
+ipykernel
+
+# Next phases from the proposal (boosting, explainability, dashboard, raw-data processing)
+xgboost
+lightgbm
+shap
+streamlit
+plotly
+seaborn
+duckdb
+pyarrow
+
+# Building the report, slides and dashboard screenshots (docs/)
+reportlab
+python-pptx
+playwright

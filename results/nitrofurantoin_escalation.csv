@@ -1,0 +1,3 @@
+group,cultures,lab_resistant_pct
+model: Nitrofurantoin OK (>= 80%),10043,14.0
+model: escalate (< 80%),7230,32.9

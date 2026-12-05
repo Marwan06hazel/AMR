@@ -1,0 +1,60 @@
+{
+ "ladders": {
+  "URINE": [
+   "Nitrofurantoin",
+   "Trimethoprim/Sulfamethoxazole",
+   "Cefazolin",
+   "Amoxicillin/Clavulanic Acid",
+   "Gentamicin",
+   "Ciprofloxacin",
+   "Levofloxacin",
+   "Ceftriaxone",
+   "Piperacillin/Tazobactam",
+   "Ertapenem",
+   "Meropenem"
+  ],
+  "BLOOD": [
+   "Ceftriaxone",
+   "Piperacillin/Tazobactam",
+   "Cefepime",
+   "Meropenem"
+  ],
+  "RESPIRATORY": [
+   "Levofloxacin",
+   "Cefepime",
+   "Meropenem"
+  ]
+ },
+ "aware": {
+  "Amikacin": "Access",
+  "Amoxicillin/Clavulanic Acid": "Access",
+  "Ampicillin": "Access",
+  "Ampicillin/Sulbactam": "Access",
+  "Cefazolin": "Access",
+  "Clindamycin": "Access",
+  "Gentamicin": "Access",
+  "Nitrofurantoin": "Access",
+  "Oxacillin": "Access",
+  "Penicillin": "Access",
+  "Tetracycline": "Access",
+  "Trimethoprim/Sulfamethoxazole": "Access",
+  "Cefepime": "Watch",
+  "Cefoxitin": "Watch",
+  "Ceftazidime": "Watch",
+  "Ceftriaxone": "Watch",
+  "Ciprofloxacin": "Watch",
+  "Ertapenem": "Watch",
+  "Erythromycin": "Watch",
+  "Imipenem": "Watch",
+  "Levofloxacin": "Watch",
+  "Meropenem": "Watch",
+  "Moxifloxacin": "Watch",
+  "Piperacillin/Tazobactam": "Watch",
+  "Tobramycin": "Watch",
+  "Vancomycin": "Watch",
+  "Aztreonam": "Reserve",
+  "Linezolid": "Reserve"
+ },
+ "min_tested_share": 0.35,
+ "min_val_auroc": 0.65
+}

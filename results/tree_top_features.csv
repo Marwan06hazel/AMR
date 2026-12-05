@@ -1,0 +1,281 @@
+model,mode,antibiotic,rank,feature,importance
+tree,empirical,Amikacin,1,past_R_Amikacin,0.847
+tree,empirical,Amikacin,2,culture_description_RESPIRATORY,0.091
+tree,empirical,Amikacin,3,age_num,0.018
+tree,empirical,Amikacin,4,prior_org_min_days,0.01
+tree,empirical,Amikacin,5,adi_score,0.008
+tree,empirical,Amoxicillin/Clavulanic Acid,1,past_R_Cefazolin,0.286
+tree,empirical,Amoxicillin/Clavulanic Acid,2,gender,0.191
+tree,empirical,Amoxicillin/Clavulanic Acid,3,culture_description_RESPIRATORY,0.157
+tree,empirical,Amoxicillin/Clavulanic Acid,4,prior_abx_min_time,0.124
+tree,empirical,Amoxicillin/Clavulanic Acid,5,prior_org_min_days,0.054
+tree,empirical,Ampicillin,1,past_R_Ampicillin,0.368
+tree,empirical,Ampicillin,2,culture_description_URINE,0.238
+tree,empirical,Ampicillin,3,prior_org_Escherichia,0.076
+tree,empirical,Ampicillin,4,prior_org_min_days,0.074
+tree,empirical,Ampicillin,5,culture_description_RESPIRATORY,0.047
+tree,empirical,Ampicillin/Sulbactam,1,hosp_ward_ER,0.255
+tree,empirical,Ampicillin/Sulbactam,2,culture_description_BLOOD,0.132
+tree,empirical,Ampicillin/Sulbactam,3,ordering_mode_Inpatient,0.064
+tree,empirical,Ampicillin/Sulbactam,4,adi_score,0.05
+tree,empirical,Ampicillin/Sulbactam,5,age_num,0.049
+tree,empirical,Aztreonam,1,past_R_Cefepime,0.542
+tree,empirical,Aztreonam,2,culture_description_RESPIRATORY,0.084
+tree,empirical,Aztreonam,3,prior_org_Pseudomonas,0.053
+tree,empirical,Aztreonam,4,past_R_Meropenem,0.04
+tree,empirical,Aztreonam,5,ordering_mode_Unknown,0.039
+tree,empirical,Cefazolin,1,past_R_Cefazolin,0.318
+tree,empirical,Cefazolin,2,culture_description_URINE,0.226
+tree,empirical,Cefazolin,3,culture_description_RESPIRATORY,0.083
+tree,empirical,Cefazolin,4,gender,0.078
+tree,empirical,Cefazolin,5,proc_min_time,0.067
+tree,empirical,Cefepime,1,past_R_Cefepime,0.681
+tree,empirical,Cefepime,2,prior_org_Escherichia,0.05
+tree,empirical,Cefepime,3,culture_description_RESPIRATORY,0.044
+tree,empirical,Cefepime,4,prior_abx_n,0.029
+tree,empirical,Cefepime,5,past_R_Meropenem,0.021
+tree,empirical,Cefoxitin,1,culture_description_RESPIRATORY,0.278
+tree,empirical,Cefoxitin,2,past_R_Cefoxitin,0.175
+tree,empirical,Cefoxitin,3,ordering_mode_Inpatient,0.137
+tree,empirical,Cefoxitin,4,hosp_ward_ER,0.068
+tree,empirical,Cefoxitin,5,lab_median_cr,0.061
+tree,empirical,Ceftazidime,1,past_R_Ceftazidime,0.601
+tree,empirical,Ceftazidime,2,lab_median_hgb,0.062
+tree,empirical,Ceftazidime,3,past_R_Cefepime,0.054
+tree,empirical,Ceftazidime,4,prior_abx_min_time,0.036
+tree,empirical,Ceftazidime,5,culture_description_URINE,0.034
+tree,empirical,Ceftriaxone,1,past_R_Ceftriaxone,0.64
+tree,empirical,Ceftriaxone,2,past_R_Cefepime,0.105
+tree,empirical,Ceftriaxone,3,prior_abx_min_time,0.051
+tree,empirical,Ceftriaxone,4,prior_org_min_days,0.042
+tree,empirical,Ceftriaxone,5,lab_median_hgb,0.027
+tree,empirical,Ciprofloxacin,1,past_R_Ciprofloxacin,0.752
+tree,empirical,Ciprofloxacin,2,prior_org_min_days,0.038
+tree,empirical,Ciprofloxacin,3,has_labs,0.031
+tree,empirical,Ciprofloxacin,4,age_num,0.027
+tree,empirical,Ciprofloxacin,5,prior_org_Klebsiella,0.02
+tree,empirical,Clindamycin,1,past_R_Erythromycin,0.589
+tree,empirical,Clindamycin,2,prior_org_Staphylococcus,0.088
+tree,empirical,Clindamycin,3,past_R_Moxifloxacin,0.081
+tree,empirical,Clindamycin,4,age_num,0.053
+tree,empirical,Clindamycin,5,prior_abx_min_time,0.032
+tree,empirical,Ertapenem,1,past_R_Ertapenem,0.349
+tree,empirical,Ertapenem,2,prior_abx_Nitroimidazole,0.146
+tree,empirical,Ertapenem,3,proc_surgical_procedure,0.144
+tree,empirical,Ertapenem,4,age_num,0.074
+tree,empirical,Ertapenem,5,lab_median_hgb,0.047
+tree,empirical,Erythromycin,1,past_R_Erythromycin,0.584
+tree,empirical,Erythromycin,2,prior_org_Staphylococcus,0.119
+tree,empirical,Erythromycin,3,past_R_Ciprofloxacin,0.046
+tree,empirical,Erythromycin,4,prior_abx_min_time,0.043
+tree,empirical,Erythromycin,5,prior_org_Streptococcus,0.04
+tree,empirical,Gentamicin,1,past_R_Gentamicin,0.717
+tree,empirical,Gentamicin,2,prior_org_min_days,0.068
+tree,empirical,Gentamicin,3,prior_abx_n,0.042
+tree,empirical,Gentamicin,4,past_R_Penicillin,0.025
+tree,empirical,Gentamicin,5,lab_median_hgb,0.02
+tree,empirical,Imipenem,1,past_R_Meropenem,0.764
+tree,empirical,Imipenem,2,culture_description_RESPIRATORY,0.11
+tree,empirical,Imipenem,3,prior_abx_Monobactam,0.038
+tree,empirical,Imipenem,4,ordering_mode_Unknown,0.026
+tree,empirical,Imipenem,5,vit_median_diasbp,0.02
+tree,empirical,Levofloxacin,1,past_R_Levofloxacin,0.621
+tree,empirical,Levofloxacin,2,lab_median_hgb,0.052
+tree,empirical,Levofloxacin,3,culture_description_RESPIRATORY,0.039
+tree,empirical,Levofloxacin,4,prior_org_min_days,0.036
+tree,empirical,Levofloxacin,5,prior_abx_min_time,0.024
+tree,empirical,Linezolid,1,past_R_Linezolid,0.684
+tree,empirical,Linezolid,2,prior_org_Staphylococcus,0.091
+tree,empirical,Linezolid,3,ordering_mode_Unknown,0.079
+tree,empirical,Linezolid,4,sub_Macrolide,0.041
+tree,empirical,Linezolid,5,culture_description_RESPIRATORY,0.04
+tree,empirical,Meropenem,1,past_R_Meropenem,0.773
+tree,empirical,Meropenem,2,culture_description_RESPIRATORY,0.099
+tree,empirical,Meropenem,3,age_num,0.04
+tree,empirical,Meropenem,4,adi_score,0.017
+tree,empirical,Meropenem,5,proc_min_time,0.016
+tree,empirical,Moxifloxacin,1,past_R_Moxifloxacin,0.597
+tree,empirical,Moxifloxacin,2,ordering_mode_Inpatient,0.177
+tree,empirical,Moxifloxacin,3,lab_median_cr,0.037
+tree,empirical,Moxifloxacin,4,hosp_ward_ICU,0.036
+tree,empirical,Moxifloxacin,5,prior_org_Staphylococcus,0.032
+tree,empirical,Nitrofurantoin,1,past_R_Nitrofurantoin,0.54
+tree,empirical,Nitrofurantoin,2,age_num,0.125
+tree,empirical,Nitrofurantoin,3,prior_org_Escherichia,0.058
+tree,empirical,Nitrofurantoin,4,prior_org_Klebsiella,0.054
+tree,empirical,Nitrofurantoin,5,prior_org_min_days,0.028
+tree,empirical,Oxacillin,1,prior_abx_Oxazolidinone,0.306
+tree,empirical,Oxacillin,2,culture_description_RESPIRATORY,0.285
+tree,empirical,Oxacillin,3,prior_abx_n,0.06
+tree,empirical,Oxacillin,4,past_R_Levofloxacin,0.056
+tree,empirical,Oxacillin,5,past_R_Moxifloxacin,0.047
+tree,empirical,Penicillin,1,culture_description_URINE,0.716
+tree,empirical,Penicillin,2,past_R_Penicillin,0.133
+tree,empirical,Penicillin,3,prior_org_Staphylococcus,0.02
+tree,empirical,Penicillin,4,lab_median_hgb,0.019
+tree,empirical,Penicillin,5,culture_description_BLOOD,0.017
+tree,empirical,Piperacillin/Tazobactam,1,past_R_Ceftazidime,0.544
+tree,empirical,Piperacillin/Tazobactam,2,past_R_Meropenem,0.111
+tree,empirical,Piperacillin/Tazobactam,3,prior_abx_min_time,0.063
+tree,empirical,Piperacillin/Tazobactam,4,proc_min_time,0.04
+tree,empirical,Piperacillin/Tazobactam,5,prior_org_min_days,0.037
+tree,empirical,Tetracycline,1,culture_description_URINE,0.53
+tree,empirical,Tetracycline,2,ordering_mode_Inpatient,0.09
+tree,empirical,Tetracycline,3,lab_median_cr,0.072
+tree,empirical,Tetracycline,4,prior_abx_min_time,0.068
+tree,empirical,Tetracycline,5,vit_median_resprate,0.033
+tree,empirical,Tobramycin,1,past_R_Gentamicin,0.5
+tree,empirical,Tobramycin,2,past_R_Cefepime,0.087
+tree,empirical,Tobramycin,3,lab_median_cr,0.072
+tree,empirical,Tobramycin,4,prior_org_min_days,0.066
+tree,empirical,Tobramycin,5,prior_org_Pseudomonas,0.045
+tree,empirical,Trimethoprim/Sulfamethoxazole,1,past_R_Ampicillin,0.245
+tree,empirical,Trimethoprim/Sulfamethoxazole,2,culture_description_RESPIRATORY,0.157
+tree,empirical,Trimethoprim/Sulfamethoxazole,3,past_R_Ciprofloxacin,0.131
+tree,empirical,Trimethoprim/Sulfamethoxazole,4,prior_abx_Combination_Antibiotic,0.078
+tree,empirical,Trimethoprim/Sulfamethoxazole,5,prior_org_min_days,0.076
+tree,empirical,Vancomycin,1,culture_description_URINE,0.294
+tree,empirical,Vancomycin,2,past_R_Vancomycin,0.193
+tree,empirical,Vancomycin,3,lab_median_hgb,0.141
+tree,empirical,Vancomycin,4,prior_abx_min_time,0.08
+tree,empirical,Vancomycin,5,proc_urethral_catheter,0.058
+tree,organism,Amikacin,1,past_R_Amikacin,0.818
+tree,organism,Amikacin,2,culture_description_RESPIRATORY,0.064
+tree,organism,Amikacin,3,organism_PSEUDOMONAS AERUGINOSA,0.026
+tree,organism,Amikacin,4,organism_ACHROMOBACTER XYLOSOXIDANS,0.025
+tree,organism,Amikacin,5,adi_score,0.014
+tree,organism,Amoxicillin/Clavulanic Acid,1,organism_ENTEROBACTER CLOACAE COMPLEX,0.256
+tree,organism,Amoxicillin/Clavulanic Acid,2,organism_KLEBSIELLA AEROGENES,0.185
+tree,organism,Amoxicillin/Clavulanic Acid,3,organism_SERRATIA MARCESCENS,0.133
+tree,organism,Amoxicillin/Clavulanic Acid,4,organism_CITROBACTER FREUNDII COMPLEX,0.132
+tree,organism,Amoxicillin/Clavulanic Acid,5,organism_MORGANELLA MORGANII,0.092
+tree,organism,Ampicillin,1,organism_KLEBSIELLA PNEUMONIAE,0.343
+tree,organism,Ampicillin,2,organism_ENTEROCOCCUS SPECIES,0.238
+tree,organism,Ampicillin,3,past_R_Ampicillin,0.074
+tree,organism,Ampicillin,4,organism_PROTEUS MIRABILIS,0.044
+tree,organism,Ampicillin,5,organism_ESCHERICHIA COLI,0.042
+tree,organism,Ampicillin/Sulbactam,1,hosp_ward_ER,0.198
+tree,organism,Ampicillin/Sulbactam,2,organism_KLEBSIELLA PNEUMONIAE,0.181
+tree,organism,Ampicillin/Sulbactam,3,culture_description_BLOOD,0.076
+tree,organism,Ampicillin/Sulbactam,4,organism_PROTEUS MIRABILIS,0.073
+tree,organism,Ampicillin/Sulbactam,5,organism_OTHER,0.051
+tree,organism,Aztreonam,1,past_R_Cefepime,0.321
+tree,organism,Aztreonam,2,organism_ACHROMOBACTER XYLOSOXIDANS,0.216
+tree,organism,Aztreonam,3,organism_OTHER,0.105
+tree,organism,Aztreonam,4,culture_description_BLOOD,0.057
+tree,organism,Aztreonam,5,past_R_Ceftriaxone,0.025
+tree,organism,Cefazolin,1,organism_KLEBSIELLA AEROGENES,0.165
+tree,organism,Cefazolin,2,organism_ENTEROBACTER CLOACAE COMPLEX,0.164
+tree,organism,Cefazolin,3,organism_OTHER,0.131
+tree,organism,Cefazolin,4,organism_SERRATIA MARCESCENS,0.119
+tree,organism,Cefazolin,5,past_R_Ceftriaxone,0.098
+tree,organism,Cefepime,1,past_R_Cefepime,0.746
+tree,organism,Cefepime,2,organism_ACHROMOBACTER XYLOSOXIDANS,0.073
+tree,organism,Cefepime,3,culture_description_RESPIRATORY,0.048
+tree,organism,Cefepime,4,past_R_Meropenem,0.047
+tree,organism,Cefepime,5,past_R_Gentamicin,0.027
+tree,organism,Cefoxitin,1,organism_ENTEROBACTER CLOACAE COMPLEX,0.207
+tree,organism,Cefoxitin,2,organism_KLEBSIELLA AEROGENES,0.19
+tree,organism,Cefoxitin,3,organism_OTHER,0.14
+tree,organism,Cefoxitin,4,organism_SERRATIA MARCESCENS,0.138
+tree,organism,Cefoxitin,5,organism_CITROBACTER FREUNDII COMPLEX,0.121
+tree,organism,Ceftazidime,1,past_R_Ceftazidime,0.518
+tree,organism,Ceftazidime,2,lab_median_hgb,0.054
+tree,organism,Ceftazidime,3,organism_PSEUDOMONAS AERUGINOSA,0.047
+tree,organism,Ceftazidime,4,past_R_Cefepime,0.039
+tree,organism,Ceftazidime,5,culture_description_RESPIRATORY,0.037
+tree,organism,Ceftriaxone,1,past_R_Ceftriaxone,0.565
+tree,organism,Ceftriaxone,2,organism_ESCHERICHIA COLI,0.101
+tree,organism,Ceftriaxone,3,past_R_Cefepime,0.093
+tree,organism,Ceftriaxone,4,prior_abx_min_time,0.053
+tree,organism,Ceftriaxone,5,prior_org_min_days,0.034
+tree,organism,Ciprofloxacin,1,past_R_Ciprofloxacin,0.555
+tree,organism,Ciprofloxacin,2,prior_org_Escherichia,0.076
+tree,organism,Ciprofloxacin,3,organism_ESCHERICHIA COLI,0.058
+tree,organism,Ciprofloxacin,4,organism_ENTEROCOCCUS SPECIES,0.048
+tree,organism,Ciprofloxacin,5,prior_org_min_days,0.034
+tree,organism,Clindamycin,1,past_R_Erythromycin,0.498
+tree,organism,Clindamycin,2,organism_STAPHYLOCOCCUS AUREUS,0.085
+tree,organism,Clindamycin,3,past_R_Moxifloxacin,0.069
+tree,organism,Clindamycin,4,age_num,0.062
+tree,organism,Clindamycin,5,organism_OTHER,0.054
+tree,organism,Ertapenem,1,organism_ENTEROBACTER CLOACAE COMPLEX,0.503
+tree,organism,Ertapenem,2,past_R_n,0.221
+tree,organism,Ertapenem,3,lab_median_hgb,0.142
+tree,organism,Ertapenem,4,organism_OTHER,0.051
+tree,organism,Ertapenem,5,organism_KLEBSIELLA AEROGENES,0.047
+tree,organism,Erythromycin,1,past_R_Erythromycin,0.5
+tree,organism,Erythromycin,2,prior_org_Staphylococcus,0.102
+tree,organism,Erythromycin,3,organism_STAPH AUREUS (MRSA),0.068
+tree,organism,Erythromycin,4,organism_COAG NEGATIVE STAPHYLOCOCCUS,0.05
+tree,organism,Erythromycin,5,past_R_Ciprofloxacin,0.04
+tree,organism,Gentamicin,1,past_R_Gentamicin,0.502
+tree,organism,Gentamicin,2,organism_ACHROMOBACTER XYLOSOXIDANS,0.098
+tree,organism,Gentamicin,3,organism_ESCHERICHIA COLI,0.058
+tree,organism,Gentamicin,4,prior_org_min_days,0.054
+tree,organism,Gentamicin,5,organism_COAG NEGATIVE STAPHYLOCOCCUS,0.041
+tree,organism,Imipenem,1,past_R_Meropenem,0.687
+tree,organism,Imipenem,2,culture_description_RESPIRATORY,0.099
+tree,organism,Imipenem,3,organism_PSEUDOMONAS AERUGINOSA,0.083
+tree,organism,Imipenem,4,hosp_ward_IP,0.054
+tree,organism,Imipenem,5,organism_OTHER,0.032
+tree,organism,Levofloxacin,1,past_R_Levofloxacin,0.4
+tree,organism,Levofloxacin,2,organism_COAG NEGATIVE STAPHYLOCOCCUS,0.07
+tree,organism,Levofloxacin,3,prior_org_Escherichia,0.049
+tree,organism,Levofloxacin,4,organism_ESCHERICHIA COLI,0.047
+tree,organism,Levofloxacin,5,organism_KLEBSIELLA PNEUMONIAE,0.041
+tree,organism,Linezolid,1,organism_OTHER,0.534
+tree,organism,Linezolid,2,culture_description_RESPIRATORY,0.381
+tree,organism,Linezolid,3,past_R_n,0.065
+tree,organism,Linezolid,4,organism_ENTEROCOCCUS SPECIES,0.003
+tree,organism,Linezolid,5,sub_Cephalosporin_Gen1,0.003
+tree,organism,Meropenem,1,past_R_Meropenem,0.789
+tree,organism,Meropenem,2,culture_description_RESPIRATORY,0.101
+tree,organism,Meropenem,3,organism_PSEUDOMONAS AERUGINOSA,0.02
+tree,organism,Meropenem,4,organism_OTHER,0.019
+tree,organism,Meropenem,5,organism_STREPTOCOCCUS PNEUMONIAE,0.017
+tree,organism,Moxifloxacin,1,past_R_Moxifloxacin,0.383
+tree,organism,Moxifloxacin,2,organism_COAG NEGATIVE STAPHYLOCOCCUS,0.152
+tree,organism,Moxifloxacin,3,organism_STAPH AUREUS (MRSA),0.093
+tree,organism,Moxifloxacin,4,hosp_ward_IP,0.059
+tree,organism,Moxifloxacin,5,prior_org_Staphylococcus,0.038
+tree,organism,Nitrofurantoin,1,organism_ESCHERICHIA COLI,0.38
+tree,organism,Nitrofurantoin,2,organism_ENTEROCOCCUS SPECIES,0.369
+tree,organism,Nitrofurantoin,3,organism_PROTEUS MIRABILIS,0.06
+tree,organism,Nitrofurantoin,4,organism_KLEBSIELLA PNEUMONIAE,0.051
+tree,organism,Nitrofurantoin,5,organism_MORGANELLA MORGANII,0.028
+tree,organism,Oxacillin,1,organism_STAPHYLOCOCCUS AUREUS,0.573
+tree,organism,Oxacillin,2,organism_STAPH AUREUS (MRSA),0.14
+tree,organism,Oxacillin,3,prior_abx_Oxazolidinone,0.086
+tree,organism,Oxacillin,4,ordering_mode_Inpatient,0.051
+tree,organism,Oxacillin,5,organism_COAG NEGATIVE STAPHYLOCOCCUS,0.026
+tree,organism,Penicillin,1,culture_description_URINE,0.443
+tree,organism,Penicillin,2,organism_OTHER,0.117
+tree,organism,Penicillin,3,organism_STREPTOCOCCUS PNEUMONIAE,0.079
+tree,organism,Penicillin,4,organism_STREPTOCOCCUS AGALACTIAE (GROUP B),0.077
+tree,organism,Penicillin,5,organism_ENTEROCOCCUS FAECALIS,0.07
+tree,organism,Piperacillin/Tazobactam,1,past_R_Ceftazidime,0.506
+tree,organism,Piperacillin/Tazobactam,2,past_R_Meropenem,0.103
+tree,organism,Piperacillin/Tazobactam,3,prior_abx_min_time,0.061
+tree,organism,Piperacillin/Tazobactam,4,proc_min_time,0.041
+tree,organism,Piperacillin/Tazobactam,5,prior_org_min_days,0.034
+tree,organism,Tetracycline,1,organism_ENTEROCOCCUS SPECIES,0.341
+tree,organism,Tetracycline,2,organism_PROTEUS MIRABILIS,0.241
+tree,organism,Tetracycline,3,organism_ESCHERICHIA COLI,0.096
+tree,organism,Tetracycline,4,organism_ENTEROCOCCUS FAECALIS,0.049
+tree,organism,Tetracycline,5,organism_SERRATIA MARCESCENS,0.049
+tree,organism,Tobramycin,1,past_R_Gentamicin,0.308
+tree,organism,Tobramycin,2,organism_PSEUDOMONAS AERUGINOSA,0.121
+tree,organism,Tobramycin,3,organism_ESCHERICHIA COLI,0.075
+tree,organism,Tobramycin,4,past_R_Cefepime,0.054
+tree,organism,Tobramycin,5,organism_ACHROMOBACTER XYLOSOXIDANS,0.051
+tree,organism,Trimethoprim/Sulfamethoxazole,1,organism_ESCHERICHIA COLI,0.32
+tree,organism,Trimethoprim/Sulfamethoxazole,2,past_R_Ciprofloxacin,0.16
+tree,organism,Trimethoprim/Sulfamethoxazole,3,organism_STAPHYLOCOCCUS AUREUS,0.078
+tree,organism,Trimethoprim/Sulfamethoxazole,4,prior_abx_Combination_Antibiotic,0.074
+tree,organism,Trimethoprim/Sulfamethoxazole,5,prior_abx_min_time,0.058
+tree,organism,Vancomycin,1,lab_median_hgb,0.395
+tree,organism,Vancomycin,2,organism_ENTEROCOCCUS SPECIES,0.24
+tree,organism,Vancomycin,3,organism_OTHER,0.145
+tree,organism,Vancomycin,4,prior_org_min_days,0.063
+tree,organism,Vancomycin,5,proc_min_time,0.051
