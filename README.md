@@ -18,6 +18,7 @@ notebooks/       the 9 notebooks, common.py (shared code) and training.py (share
 results/         result tables and figures/                                          [created by the notebooks]
 archive/         random_split/: the team's original random-split run, kept for comparison
 docs/            report, slides, guides, the scripts that build them, proposal/ and ideas/
+                 (AMR_Project_Guide.pdf and guide_*.csv describe the starting point, not the final results)
 Dockerfile       runs the dashboard in a container
 ```
 

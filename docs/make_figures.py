@@ -28,7 +28,9 @@ plt.rcParams.update({
 })
 
 per = pd.read_csv(ROOT / "docs" / "per_antibiotic.csv", index_col=0)
-example = pd.read_csv(ROOT / "docs" / "example_patient.csv")
+# Beginner-guide snapshot only: one real test culture scored by the FIRST models (logistic regression, random
+# split, uncalibrated). Not current results: the final models and the dashboard give different numbers.
+example = pd.read_csv(ROOT / "docs" / "guide_example_patient_logreg_random_split.csv")
 
 
 def pipeline():
